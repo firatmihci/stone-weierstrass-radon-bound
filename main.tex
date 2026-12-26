@@ -1,0 +1,2273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The noncommutative Stone-Weierstrass question: a lower bound in ZFC},pdfauthor={Fırat Mıhcı},pdfsubject={Operator algebras},pdfcreator={},pdfproducer={}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\setlist{itemsep=1pt,topsep=3pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setcounter{secnumdepth}{3}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\Fi}{\mathbb F_\infty}
+\newcommand{\uf}{\mathfrak U}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\mRad}{\mathfrak m_{\mathrm{Rad}}}
+\newcommand{\aH}{\acute{\mathfrak m}}
+\newcommand{\sw}{\mathfrak{sw}}
+\newcommand{\swn}{\mathfrak{sw}_{\mathrm{nuc}}}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\MC}[1]{\ensuremath{\mathrm{MC}_{#1}}}
+\newcommand{\MA}[1]{\ensuremath{\mathrm{MA}_{#1}}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Bdd}{B^{**}}
+\newcommand{\Add}{A^{**}}
+\newcommand{\omax}{\otimes_{\max}}
+\newcommand{\vt}{\mathbin{\overline\otimes}}
+\newcommand{\I}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Mc}[1]{\cite[#1]{M}}
+\newtheorem*{mainthm}{Theorem}
+\newtheorem*{slemma}{Lemma~\thesubsection}
+\newtheorem*{sprop}{Proposition~\thesubsection}
+\newtheorem*{scor}{Corollary~\thesubsection}
+\newtheorem*{sthm}{Theorem~\thesubsection}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+
+\title{\vspace{-1.2cm}\Large\bfseries The noncommutative Stone--Weierstrass question:\\a lower bound in ZFC}
+\author{F{\i}rat M{\i}hc{\i}\\[3pt]\normalsize Mihci AI Studios LLC}
+\date{26 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\begin{minipage}{0.93\textwidth}
+\textbf{Status and AI disclosure.} This is a preprint that has not been refereed. F{\i}rat M{\i}hc{\i} selected the problem, set the direction of the work and its mathematical architecture, and directed the verification: he required every claimed proof to be checked by new, hostile AI referee sessions that had not seen it, asked for the repeated reviews that found and repaired a gap in one of the supplied facts, and asked for the formalization in Lean~4. The author takes responsibility for the text. The arguments and the computations were produced by AI systems: they were developed by OpenAI's GPT-6.3 Astra, checked by further GPT-6.3 Astra referee sessions, and audited by Anthropic's Claude, which also ran the Lean builds and wrote this manuscript. \textbf{No human expert has checked them.} An audit by an AI system does not replace a check by a human expert. A Lean~4 development proves a conditional form of Theorem~8.3: it derives the theorem from sixteen explicitly stated hypotheses and verifies none of them (see the section \emph{Lean development} at the end). To our knowledge, no earlier work states or proves Theorem~8.3 in this generality: the separable case was claimed by Zhang~\cite{zhang}, and special cases were obtained in the earlier unrefereed preprint~\cite{M} (for the limits of our literature search see \emph{Status of this text}).
+
+\emph{Dependencies.} The external inputs of the proof are refereed or textbook results (Sections~1.3, 3.2 and~8.4). The proof also uses results of the earlier preprint~\cite{M}, which has not been refereed. It uses no unrefereed result of other authors. Comments on errors, however small, are very welcome.
+\end{minipage}}
+\end{center}
+
+\begin{abstract}
+Let $B$ be a C$^*$-subalgebra of a unital C$^*$-algebra $A$, with $1_A\in B$, and suppose that $B$ separates the pure states of $A$. Kaplansky asked whether $B=A$, and Kennedy's unrefereed preprint~\cite{kennedy} claims a negative answer in general. Let $\mRad$ be the least infinite cardinal $\kappa$ such that some compact Hausdorff space of weight at most $\kappa$ that carries a Radon probability measure is covered by at most $\kappa$ closed null sets; then $\aleph_1\le\mRad\le2^{\aleph_0}$. We prove in ZFC that $B=A$ whenever the density of $B$ is less than $\mRad$; there is no restriction on $A$. Equivalently, the least density $\sw$ of $B$ in a proper separating inclusion satisfies $\sw\ge\mRad$. The author's earlier unrefereed preprint~\cite{M} obtained this conclusion for nuclear $B$, and for general $B$ only conditionally on an unrefereed theorem of Marrakchi and under an additional set-theoretic hypothesis. The proof given here uses neither nuclearity nor that theorem. Its main step, which is not in~\cite{M}, is an exclusion lemma: in a $\sigma$-finite corner of the bidual, a properly infinite continuous subfactor with separable predual, a faithful normal conditional expectation and trivial relative commutant admits no net of unitaries that asymptotically commute with the square root of a faithful normal state and tend weakly to zero under conjugation on the standard space of the larger corner. It is proved by a random construction that produces a single Radon probability law on a compact space of completely positive maps. The exclusion lemma, a stabilization, an invariant extension argument and a separate treatment of type III$_1$ give completely positive maps fixing all such subfactors, and gluing gives, for each selfadjoint $a\in A$, a completely positive map from $C^*(B,a)$ to the bidual of $B$ that fixes $B$. The hypothesis on the density is used at exactly two places. This is a lower bound for the least density of a counterexample; it says nothing about subalgebras of density at least $\mRad$.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+{\makeatletter\renewcommand*\l@section[2]{\noindent\@dottedtocline{1}{0em}{1.6em}{#1}{#2}}\makeatother\small\tableofcontents}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+For a unital C$^*$-algebra $A$ let $P(A)$ be its set of pure states and $S(A)$ its state space. A C$^*$-subalgebra $B\subseteq A$ with $1_A\in B$ \emph{separates} $P(A)$ if restriction to $B$ is injective on $P(A)$. Kaplansky~\cite{kap} asked whether such a $B$ must be equal to $A$; for the history of the question and its partial answers see the introduction of~\cite{M} and \cite[Table~1]{zhang}. The \emph{density} $\dens X$ of a normed space is the least cardinality of a norm dense subset, and the \emph{weight} of a topological space is the least cardinality of a base. Throughout, $\kappa$ is an infinite cardinal and $\cc=2^{\aleph_0}$.
+
+\begin{definition}[{\Mc{Definition~1.1 and (1.1)}}]
+\MC\kappa\ is the statement: \emph{no compact Hausdorff space of weight at most $\kappa$ that carries a Radon probability measure $\mu$ is the union of at most $\kappa$ closed $\mu$-null subsets}. Put $\mRad=\min\{\kappa\ge\aleph_0:\MC\kappa\text{ fails}\}$.
+\end{definition}
+
+\MC\kappa\ holds if and only if $\kappa<\mRad$, and $\aleph_1\le\mRad\le\cc$ \Mc{Section~1}. Following \Mc{Section~12}, let $\sw$ be the least $\dens B$ for a proper inclusion $B\subsetneq A$ of C$^*$-algebras with a common unit such that $B$ separates $P(A)$. Such inclusions are constructed in Kennedy's unrefereed preprint~\cite{kennedy} and in \Mc{Theorem~C}, a modification of Kennedy's construction; if either construction is correct, $\sw$ is defined and $\sw\le\cc$.
+
+\begin{mainthm}[Theorem 8.3]
+In ZFC, if $B\subseteq A$ is a common-unit inclusion of C$^*$-algebras, $B$ separates $P(A)$ and $\dens B<\mRad$, then $B=A$. Consequently $\sw\ge\mRad$.
+\end{mainthm}
+
+There is no restriction on $\dens A$. The theorem is a lower bound for the boundary question studied in~\cite{M}, the question for which densities of $B$ the answer to Kaplansky's question is positive. It says nothing about $B$ with $\dens B\ge\mRad$, and it does not determine $\sw$ in ZFC.
+
+\paragraph{Relation to the earlier preprint.} The earlier preprint~\cite{M} (unrefereed) gives a proof of the conclusion $B=A$ for $\dens B<\mRad$ when there is a unital completely positive (UCP) map $F:A\to\Bdd$ with $F(b)=b$ for $b\in B$, in particular when $B$ is nuclear or has the weak expectation property \Mc{Theorem~A}. For general $B$ it gives a proof of the conclusion, conditionally on an unrefereed theorem of Marrakchi~\cite{ma26} (an alternative route uses the refereed paper~\cite{ma25} together with the unrefereed preprint~\cite{hm}) and with partition results of Popa~\cite{popa21}, for $\dens B<\min(\pp,\mRad)$ \Mc{Theorems~B and~B$'$}. The present proof constructs a map $F$ as in \Mc{Theorem~A} for every reduced pair $B\subseteq C^*(B,a)$, $a=a^*$ (a $\kappa$-pair, 1.1), of a separating pair with $\dens B<\mRad$, and then concludes as in~\cite{M}, by finite return and the fixing lemma \Mc{Lemmas~2.5 and~2.6}. From~\cite{M} it uses only the results listed in Table~\ref{tab:M} below; it does not use \Mc{Sections~5--8} or the appendices of~\cite{M}, and so it uses neither Marrakchi's theorem nor Popa's partition results nor the cardinal $\pp$.
+
+\paragraph{Kennedy, Zhang and other work.} M.~Kennedy's preprint~\cite{kennedy} (23 December 2026, unrefereed) claims a negative answer to the general question, by a proper inclusion of simple nuclear C$^*$-algebras; according to the preprint, both algebras have density $\cc$ and no axiom beyond ZFC is used. Under the continuum hypothesis (CH) we have $\mRad=\aleph_1=\cc$, so his example, if correct, is a counterexample of density $\aleph_1=\mRad$. So, granting his construction, under CH the hypothesis $\dens B<\mRad$ of Theorem~8.3 cannot be weakened to $\dens B\le\mRad$; the same would follow, if it is correct, from \Mc{Theorem~C} for the partition of $\Z_3$ into points. There is no conflict with Theorem~8.3: the claimed counterexamples have density at least $\mRad$, and for the nuclear ones \Mc{Proposition~10.1} locates the obstruction in the maximal-measure argument of \Mc{Lemma~2.4}.
+
+T.~Zhang's preprint~\cite{zhang} (28 November 2026, unrefereed) states that $B=A$ if $B$ separates $P(A)\cup\{0\}$ and $B$ or $A/B$ is separable. The case in which only $A/B$ is separable is not treated here. As in~\cite{M}, we used~\cite{zhang} for comparison only.
+
+The conditional route of~\cite{M} rests on Marrakchi's work on maximal abelian subalgebras~\cite{ma25,ma26} and on Popa's results on ergodic embeddings~\cite{popa21}; the present argument replaces that route and uses neither. The upper bound $\sw\le\aH$ of~\cite{M} concerns partitions of a compact group into compact null sets; for partitions of compact Hausdorff spaces into closed sets see Gruenhage~\cite{gruenhage}. Nothing from~\cite{gruenhage} is used here.
+
+\paragraph{Outline of the proof.} Section~1 reduces the problem, through \Mc{Lemmas~4.3 and~4.4} and the finite matrix compressions of 8.2, to the following task: for every accessible factor atom $r$ of $\Bdd$ with $r\Bdd$ continuous and a $\sigma$-finite corner $M=e\Bdd e$, $e\in r\Bdd$, find a UCP map $N=e\Add e\to M$ that fixes $M$. By \Mc{Proposition~4.9} every countable subset of $M$ lies in a \emph{good stage}, a continuous subfactor with separable predual, a faithful normal expectation and scalar relative commutant. Section~2 proves the exclusion lemma~2.1: a properly infinite good stage $D$ with a faithful normal state $\theta$ admits no net of unitaries $u\in D$ with $\norm{u\sqrt\theta-\sqrt\theta u}\to0$ and $\Ad u\to0$ weakly on $L^2(N)$. The proof works on the compact space $\cK$ of all UCP maps $A\to\BB(L^2(M))$ that extend $b\mapsto ebe$. A compact semigroup argument gives a point of $\cK$ that returns under averaging columns and under unitaries (2.6). A sequence of finite random experiments (2.7--2.12) then produces one Radon probability law on $\cK$ under which every centered defect has integral zero (2.13). A point outside at most $\kappa$ closed null sets gives a state of $A$ all of whose minorants restrict to multiples of a nonpure state of $B$, which contradicts the purity criterion \Mc{Lemma~3.3}. Section~3 restates exclusion by finite tests and lists further inputs. Section~4 passes to stabilized corners, so that exclusion applies to amplifications of arbitrary corners of a stage, finite or not. Section~5 turns exclusion into invariant normal extensions of normal functionals. Section~6 constructs fixing maps for stages of type II and III$_\lambda$, $0\le\lambda<1$, and Section~7 for stages of type III$_1$, by a separate argument with one translation mean and a modular identity. Section~8 glues the fixing maps and concludes.
+
+\paragraph{Where $\dens B<\mRad$ is used.} Put $\kappa=\max(\aleph_0,\dens B)$. Then $\kappa<\mRad$, so \MC\kappa\ holds, and \MC\kappa\ enters the proof at exactly two places (Section~8.4).
+\begin{enumerate}[label=(\arabic*)]
+\item In the maximal-measure lemma \Mc{Lemma~2.4}: on a compact set of positive measure the normalized restriction of a maximal representing measure escapes the at most $\kappa$ closed null sets that cover the nonpure states. This is used in the purity criterion (1.6, \Mc{Lemma~3.3}), which ends the proof of the exclusion lemma in 2.14, and in finite return \Mc{Lemma~2.5}, which gives the final equality in 8.3.
+\item In 2.13: the compact space $\cK$ has weight at most $\kappa$, and the single Radon law assigns measure zero to each of at most $\kappa$ closed sets on which a centered defect is at least a positive rational threshold. \MC\kappa\ supplies one point of $\cK$ outside their union.
+\end{enumerate}
+Stabilization (4.1) keeps the same $\kappa$, and no regularity of $\kappa$ is used. The proof uses no axiom beyond ZFC; in particular it uses neither Martin's axiom, nor CH, nor the cardinal $\pp$, nor a partition theorem for factors, nor a classification of type III factors with nonseparable predual.
+
+\paragraph{Numbering and citations.} The numbering of Sections~1--8, of the numbered items in them and of the equations (1)--(20) follows the write-up in which the argument was developed, so that the two can be compared. Unnumbered remarks were added in response to the two AI referee sessions mentioned in the status note at the end; they contain clarifications and no new hypothesis. Results of~\cite{M} are cited with their numbers there, as in Table~\ref{tab:M}; the short names are those of the write-up.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Name & In \cite{M} & Content\\
+\midrule
+red & Lemma 2.2 & reduction to $C^*(B,a)$, $a=a^*$\\
+pure & Lemma 2.3 & restrictions of pure states; unique extensions; neighbourhoods\\
+max & Lemma 2.4 & maximal representing measures under \MC\kappa\\
+return & Lemma 2.5 & finite return\\
+fix & Lemma 2.6 & a UCP fixing map $A\to\Bdd$ gives $B=A$\\
+excl & Lemma 3.3 & purity criterion for homogeneous minorants\\
+tak & Input 4.1 & Takesaki's conditional expectation theorem, both directions\\
+local & Lemma 4.3 & from accessible factor atoms to a global fixing map\\
+typeI & Lemma 4.4 & type I atoms\\
+closing & Lemma 4.5 & modular closing and expectations (used in Prop.~4.9)\\
+corner & Lemma 4.6 & irreducibility passes to corners (used in Prop.~4.9)\\
+good & Proposition 4.9 & cofinal good subfactors\\
+\bottomrule
+\end{tabular}
+\caption{Results of the earlier preprint~\cite{M} used here.}\label{tab:M}
+\end{table}
+
+\section{Reduction and conventions}
+
+\subsection{Target theorem and cardinal hypothesis}
+
+Let $B\subseteq A$ be a common-unit inclusion of C$^*$-algebras. Write $P(A)$ for the pure states of $A$. Separation means that restriction to $B$ is injective on $P(A)$.
+
+We seek to prove that separation and $\dens B<\mRad$ imply $B=A$. Here $\dens$ denotes norm density, $\sw$ is the least $\dens B$ of a proper separating pair, and $\mRad$ is the least infinite cardinal $\kappa$ for which some compact Hausdorff space of weight at most $\kappa$ carries a Radon probability and is covered by at most $\kappa$ closed null sets.
+
+Write \MC\kappa\ for the assertion that no such cover exists. By monotonicity,
+\[
+\MC\kappa\iff\kappa<\mRad
+\]
+for every infinite $\kappa$. Countable additivity gives $\mRad>\aleph_0$. (Failure of \MC\kappa\ is upward monotone in $\kappa$, and Lebesgue measure on $[0,1]$, covered by its points, shows that \MC\cc\ fails; so $\mRad$ is defined and $\mRad\le\cc$.)
+
+Put $\kappa=\max(\aleph_0,\dens B)$. By the reduction lemma \Mc{Lemma~2.2} we replace $A$ throughout by $C^*(B,a)$ for an arbitrary selfadjoint $a$ in the original algebra. Separation persists and $\dens A\le\kappa$. Equality for each replacement suffices. The zero algebra case is immediate.
+
+We call any common-unit separating pair with $\dens A\le\kappa$ a \emph{$\kappa$-pair} \Mc{Definition~2.1}. In particular, the cardinal hypothesis for the measure arguments below holds for the replaced pair.
+
+\begin{remark}
+The density bound for $C^*(B,a)$ follows by taking rational complex $*$-polynomials in a dense subset of $B$ and the additional generator $a$. No density assumption on the original $A$ is needed. Equality $C^*(B,a)=B$ for every selfadjoint $a$ gives $B=A$ by taking real and imaginary parts.
+\end{remark}
+
+\subsection{Conventions}
+
+Inner products are linear in the first variable. Write $\Add$ for the enveloping von Neumann algebra, $S_*$ for the predual of a von Neumann algebra $S$, UCP for unital completely positive, and \emph{effect} for a positive contraction. Normal extensions to biduals are denoted by bars, for example $\bar\pi$ and $\bar\Psi$.
+
+All von Neumann subalgebras are unital with normal inclusion unless a corner is specified. An expectation used to define a stage is faithful and normal. A continuous factor is of type II or III. \emph{$\sigma$-finite} means admitting a faithful normal state. A fixing map is only required to be UCP.
+
+Write $\omega_\xi(x)=\ip{x\xi}\xi$. The modular group of a faithful normal state is $\sigma_t(x)=\Delta^{\I t}x\Delta^{-\I t}$; the signs below refer to this convention.
+
+\subsection{Published inputs}
+
+The following are the forms used in Sections~1 and~2. Exact theorem numbers are given where the write-up gives them; where they are omitted they have not been verified, and the bibliographic references have not been checked against the published editions. Theorem, chapter and item numbers, where given, have not been compared with the published editions; the AI referee sessions mark them as not verified. Results of~\cite{M} are cited as in Table~\ref{tab:M}.
+
+\subsubsection{Compactness and integration}
+
+Products of compact Hausdorff spaces are compact (\cite[Chapter~5]{kelley}).
+
+Dual balls of normed spaces are weak$^*$ compact, and a proper closed linear subspace of a normed space has a nonzero continuous annihilator (\cite[Theorem~3.15]{rudinFA}, Banach--Alaoglu, and the Hahn--Banach theorem).
+
+On compact Hausdorff $X$, positive functionals on $C(X)$ of mass one correspond uniquely to Radon probabilities (\cite[Theorem~2.14]{rudinRCA}). Consequently these probabilities form a compact space for convergence against continuous functions. Here a Radon probability is a regular Borel probability measure; no metrizability of $X$ is needed.
+
+We also use the residue theorem for a meromorphic function on a neighbourhood of a closed rectangle without poles on its boundary. The counterclockwise integral equals $2\pi\I$ times the sum of the interior residues (\cite[Chapter~4]{ahlfors}).
+
+\subsubsection{Biduals, normal representations and projections}
+
+\cite{takI}. A C$^*$-inclusion induces a normal inclusion of biduals; injectivity also follows directly from the surjectivity of the restriction map on dual spaces, by the Hahn--Banach theorem. A unital representation of a C$^*$-algebra extends uniquely to a normal representation of its bidual onto its bicommutant. Positive contractions of the algebra are ultraweakly dense in those of the bidual. Normal functionals on a concrete von Neumann algebra are restrictions of trace-class functionals.
+
+In a $\sigma$-finite properly infinite factor all infinite projections are equivalent (in particular each is equivalent to $1$), and an infinite projection splits into countably many mutually orthogonal infinite projections. In type III every nonzero projection is infinite. In type II$_\infty$ the complement of any finite projection is infinite.
+
+These statements require no separable predual. The $\sigma$-finiteness qualification in the equivalence statement is essential, and it is respected wherever equivalence of infinite projections is used.
+
+\subsubsection{Standard forms and the cone inequality}
+
+\cite{haag75} and \cite[Chapter~3]{hiai}. Every von Neumann algebra $S$ has a standard form $L^2(S)$, with conjugation $J_S$, $J_SSJ_S=S'$, and self-dual cone fixed pointwise by $J_S$. The right action is
+\[
+\xi x=J_Sx^*J_S\xi .
+\]
+Each normal positive functional $\alpha$ has a unique cone vector $\sqrt\alpha$ implementing it. This vector is cyclic and separating if $\alpha$ is faithful. For a unitary $u$, $\Ad u$ sends $\xi$ to $u\xi u^*$ and preserves the cone; the cone vector of $\alpha(u^*\cdot u)$ is $u\sqrt\alpha\,u^*$.
+
+For normal positive functionals $\alpha,\beta$ the Powers--St{\o}rmer inequality gives
+\[
+\norm{\sqrt\alpha-\sqrt\beta}^2\le\norm{\alpha-\beta}.
+\]
+These assertions include non-$\sigma$-finite $S$.
+
+\begin{remark}
+The inequality was proved by Powers and St{\o}rmer~\cite{ps} for density operators; the form used here, for cone vectors in the standard form of an arbitrary von Neumann algebra and for functionals of possibly different masses, is the one in \cite{haag75} and \cite[Chapter~3]{hiai}. For non-$\sigma$-finite $S$ one can also compress to the support of $\alpha+\beta$, a $\sigma$-finite corner containing both implementing vectors.
+\end{remark}
+
+\subsubsection{Modular theory and expectations}
+
+\cite[Chapters VIII--IX]{takII} and \cite{takexp}. For a faithful normal state $\rho$ on $S$ the modular group $\sigma$ is point strong-star continuous and satisfies
+\[
+\rho(bX)=\rho(X\sigma_{-\I}(b))
+\]
+for entire analytic $b$ and arbitrary $X$ in $S$.
+
+For a unital von Neumann subalgebra $T$ with a $\rho$-preserving normal conditional expectation $E$, $\sigma$ restricts to the modular group of $\rho|_T$. The closed space generated by $T\sqrt\rho$ is $J_S$-invariant and carries the standard form of $T$ with restricted conjugation and state vector $\sqrt\rho$. Compression of $x$ in $S$ to this space is $E(x)$.
+
+\begin{remark}
+This is the direction \Mc{Input~4.1(b)} of Takesaki's theorem; in particular the orthogonal projection onto the closure of $T\sqrt\rho$ commutes with $J_S$. The other direction, \Mc{Input~4.1(a)}, is also used, inside the proof of \Mc{Proposition~4.9} through \Mc{Lemma~4.5}: if a unital von Neumann subalgebra is globally invariant under the modular group of a faithful normal state, there is a faithful normal conditional expectation onto it that preserves that state. Neither direction requires a separable predual.
+\end{remark}
+
+\subsubsection{Completely positive maps}
+
+A UCP map on an operator system in a unital C$^*$-algebra with values in $\BB(H)$ extends to a UCP map on the algebra (\cite[Theorem~1.2.3]{arveson}).
+
+A UCP map $\Psi:A\to\BB(H)$ has a dilation $\Psi=V^*\pi(\cdot)V$ with $V$ isometric and $\pi$ a unital representation, minimal on the closed span of $\pi(A)VH$ (\cite[Theorem~1]{stinespring}).
+
+Both statements hold for Hilbert spaces of arbitrary dimension; minimality is obtained by restricting to the generated closed subspace.
+
+\subsection{Reduction to corners}
+
+A \emph{factor atom} $r$ is a minimal nonzero central projection of $\Bdd$. It is \emph{accessible} if some irreducible representation $\Pi$ of
+\[
+B\omax C^*(\Fi),
+\]
+where $\Fi$ is the free group on countably many generators, has $B$-restriction whose normal extension has kernel $(1-r)\Bdd$ \Mc{Definition~4.2}.
+
+\begin{remark}
+For an irreducible $\Pi$ with restrictions $\pi$ to $B$ and $\tau$ to $C^*(\Fi)$, the centre of $\pi(B)''$ commutes with $\pi(B)$ and $\tau(C^*(\Fi))$, hence is scalar; so the kernel of $\bar\pi$ is a central summand whose complementary central projection is a factor atom. The countability of the set of generators is used later, in \Mc{Proposition~4.9}.
+\end{remark}
+
+It suffices for each accessible $r$ to produce a UCP map
+\[
+F_r:A\to r\Bdd,\qquad F_r(b)=rb\ \text{ for } b\in B.
+\]
+Indeed \Mc{Lemma~4.3} then gives a UCP map into $\Bdd$ fixing $B$, and \Mc{Lemma~2.6} gives equality for our $\kappa$-pair under \MC\kappa.
+
+\Mc{Lemma~4.4} supplies $F_r$ if $P=r\Bdd$ is type I. Otherwise choose a nonzero $\sigma$-finite projection $e$ in $P$, for instance the support of a normal state. Set
+\[
+M=e\Bdd e=ePe,\qquad N=e\Add e,\qquad H=L^2(M),\qquad J=J_M,\qquad R=M'=JMJ .
+\]
+The corner unit $e$ acts as $1$ on $H$. Both $M$ and $R$ are $\sigma$-finite continuous factors; $R$ is anti-isomorphic to $M$ through $J$. No $\sigma$-finiteness of $N$ is assumed.
+
+By the construction of 8.2 (finite matrix compressions), a UCP map $N\to M$ fixing $M$ suffices, even if singular. The construction applies the map entrywise only to finite matrices before taking a cluster point.
+
+\subsection{Good stages}
+
+A \emph{good stage} in $M$ or $R$ is a continuous subfactor with separable predual, a faithful normal conditional expectation onto it, and scalar relative commutant \Mc{Definition~4.8}.
+
+For the accessible continuous atom of 1.4 every countable subset of $R$ lies in a good stage $Q$ by \Mc{Proposition~4.9}. Consequently every countable subset of $M$ lies in a good stage $D=JQJ$, by applying the proposition to the $J$-conjugate set.
+
+Indeed conjugation transports expectations by
+\[
+E_D(x)=JE_Q(JxJ)J
+\]
+and transports relative commutants. The stage type can therefore be treated independently of the ambient type. No enlargement to stages of a prescribed type is required.
+
+\begin{remark}[positive realization in {\Mc{Proposition~4.9}}]
+Step~(ii) of the proof of \Mc{Proposition~4.9} writes a faithful normal state $\varphi_0$ of the concrete von Neumann algebra $M=ePe\subseteq\BB(eH_s)$ as $\sum_n\omega_{\xi_n}$ with $\sum_n\norm{\xi_n}^2=1$. The trace-class statement of 1.3.2 gives this as follows; a general trace-class lift need not itself be positive. Take a selfadjoint trace-class operator $T$ on $eH_s$ whose functional restricts to $\varphi_0$ on $M$ (replace a lift by its selfadjoint part, which has the same restriction because $\varphi_0$ is selfadjoint), and write $T=T_+-T_-$. The restriction $\gamma$ to $M$ of the functional of $T_+$ is a normal positive functional with $\gamma\ge\varphi_0$. By the spectral decomposition of $T_+$, $\gamma=\sum_n\omega_{\eta_n}$ with $\sum_n\norm{\eta_n}^2<\infty$, so $\gamma$ is the vector functional of $\vec\eta=(\eta_n)$ for the countable amplification $x\mapsto x\otimes1$ on $eH_s\otimes\ell^2$. The positive-form argument of 2.3 (its scalar case) gives an effect $C$ commuting with $M\otimes1$ on the cyclic subspace of $\vec\eta$ with $\varphi_0(x)=\ip{C(x\otimes1)\vec\eta}{\vec\eta}$. Then $\vec\xi=C^{1/2}\vec\eta$ implements $\varphi_0$ in that amplification, and its coordinates $\xi_n$ give $\varphi_0=\sum_n\omega_{\xi_n}$ with $\sum_n\norm{\xi_n}^2=\varphi_0(1)=1$. Thus the realization used there, and the identification $R\cong pR_1p$ of \Mc{(4.4)}, hold. Nothing here needs $H_s$ to be separable.
+\end{remark}
+
+\subsection{Purity input}
+
+In any $\kappa$-pair under \MC\kappa, if $\alpha,\chi$ are states on $A,B$ respectively and every positive functional $\lambda\le\alpha$ satisfies
+\[
+\lambda|_B=\lambda(1)\chi,
+\]
+then $\chi$ is pure by \Mc{Lemma~3.3}.
+
+Its inputs are \Mc{Lemmas~2.4 and~2.3}. The hypotheses $\dens A\le\kappa$ and \MC\kappa\ are those of \Mc{Lemma~2.4}. They also enter \Mc{Lemma~2.6} through \Mc{Lemma~2.5}.
+
+\begin{remark}
+In the proof of \Mc{Lemma~2.4} the order on Radon probabilities defined by continuous convex functions is antisymmetric because differences of continuous convex functions are uniformly dense in the real continuous functions on $S(A)$. One direct verification: these differences form a vector lattice, since
+\[
+\max(f-g,h-k)=\max(f+k,h+g)-g-k,
+\]
+they contain the constants and they separate points, so the lattice approximation theorem (the lattice form of the Stone--Weierstrass theorem) applies. This commutative approximation theorem is independent of the theorem proved here. \Mc{Lemma~2.3(b)} uses the Krein--Milman theorem.
+\end{remark}
+
+\section{The exclusion lemma}
+
+\subsection{Statement}
+
+\begin{slemma}[exclusion]
+Let $B\subseteq A$ be any $\kappa$-pair with $\kappa<\mRad$, $\kappa$ infinite. Take any nonzero projection $e$ in $\Bdd$ with $M=e\Bdd e$ $\sigma$-finite, and define $N,H,J,R$ as in 1.4. Use the full space
+\[
+\cK=\{\Psi:A\to\BB(H)\ \text{UCP}:\ \Psi(b)=ebe\ \text{for }b\in B\}.
+\]
+Suppose $D\subseteq M$ is a properly infinite continuous factor with separable predual, with a faithful normal conditional expectation $M\to D$ and $D'\cap M=\C1$.
+
+For every faithful normal state $\theta$ of $D$ there is no net $u$ in $\cU(D)$ satisfying both
+\begin{equation}\label{eq:1}
+\norm{u\sqrt\theta-\sqrt\theta u}_{L^2(D)}\to0,\qquad\Ad u\to0\ \text{ weakly as operators on }L^2(N).
+\end{equation}
+\end{slemma}
+
+The first displacement is computed in the standard form of $D$. The second condition means convergence of every matrix coefficient to zero.
+
+The proof uses the genuine corner realization and the purity input 1.6 for this pair. Accessibility is unnecessary. The rest of Section~2 proves this statement.
+
+\subsection{Compactness and compression}
+
+$\cK$ is nonempty by extending the UCP compression $b\mapsto ebe$ using 1.3.5. It is compact for point-ultraweak convergence since unitality, complete positivity at every matrix level and the prescribed restriction are closed in the product of the corresponding operator balls.
+
+For $\Psi=V^*\pi(\cdot)V$ in $\cK$ write bars for normal extension to $\Add$. Then
+\[
+\bar\Psi=V^*\bar\pi(\cdot)V,\qquad\bar\Psi(y)=eye\ \text{ for }y\in\Bdd,\qquad\bar\pi(x)V=Vx\ \text{ for }x\in M.
+\]
+The second identity follows by normality. For the third, expanding
+\[
+\norm{\bar\pi(x)V\xi-Vx\xi}^2
+\]
+gives zero using the second identity at $x$ and $x^*x$. In particular $\bar\pi(e)V=V$.
+
+For $T\in\pi(A)'$, commuting also with $\bar\pi(\Add)$, we obtain
+\begin{equation}\label{eq:2}
+V^*TV\in R,\qquad V^*T\pi(b)V=(V^*TV)ebe\ \text{ for }b\in B.
+\end{equation}
+Indeed intertwine $x$ and $x^*$ for the first assertion. For the second insert $\bar\pi(e)$ on both sides of $\pi(b)$, commute $T$ through $\bar\pi(e)$, and apply the intertwining identity to $ebe$:
+\[
+V^*T\pi(b)V=V^*T\bar\pi(e)\bar\pi(b)\bar\pi(e)V=V^*T\bar\pi(ebe)V=(V^*TV)ebe .
+\]
+In particular we do not require $\pi(b)V=Vebe$.
+
+\subsection{Defects}
+
+For $g\in R_*$ put
+\[
+D_g(\Psi)=\sup\{\abs{g(V^*TV)}:0\le T\le1\text{ in }\pi(A)'\}
+\]
+using a minimal dilation.
+
+\begin{slemma}
+This function is upper semicontinuous on $\cK$ and $1$-Lipschitz in $g$.
+\end{slemma}
+
+\begin{proof}
+The CP maps $\Theta$ with $\Psi-\Theta$ CP are exactly
+\[
+\Theta(a)=V^*T\pi(a)V
+\]
+for the indicated effects.
+
+Indeed on finite sums of $\pi(a_j)V\xi_j$ replace $\Psi$ by $\Theta$ in the squared norm
+\[
+\sum_{j,k}\ip{\Psi(a_k^*a_j)\xi_j}{\xi_k}.
+\]
+The resulting positive form is between zero and the squared norm. It descends by Cauchy--Schwarz and determines an effect on the minimal space. Moving a left multiplier to the other argument as its adjoint shows commutation with $\pi(A)$. Testing on generating vectors gives the formula. The converse follows by taking square roots of $T$ and $1-T$. This proof includes scalar states.
+
+The graph of pairs $(\Psi,\Theta)$ is compact by the pointwise bounds from this formula and the closed CP inequalities. Now $\Theta(1)\in R$ by \eqref{eq:2}, and $\abs{g(\Theta(1))}$ is continuous there. Its fibre maximum has closed upper level sets by compact projection. This also establishes independence of the chosen minimal dilation.
+
+The Lipschitz bound follows from $\norm{\Theta(1)}\le1$.
+\end{proof}
+
+\begin{remark}
+The fibres of the graph are nonempty ($\Theta=0$), and the set $\{D_g\ge s\}$ is the projection of the compact set of pairs with $\abs{g(\Theta(1))}\ge s$. So the semicontinuity is \emph{upper} semicontinuity; this direction matters in 2.13. Clearly $D_g$ is also subadditive and absolutely homogeneous in $g$.
+\end{remark}
+
+\subsection{The opposite stage and a countable group}
+
+Assume \eqref{eq:1}. Let $E_D:M\to D$ be the given expectation and set
+\[
+h=\sqrt{\theta E_D},\qquad Q=JDJ,\qquad\rho=\omega_h|_R .
+\]
+Then $h$ is cyclic and separating for $M$ and $R$. On $R$ the expectation $E_Q$ obtained by conjugating $E_D$ preserves $\rho$ since $Jh=h$.
+
+By 1.3.4 the closed span of $Dh$ identifies with $L^2(D)$, with conjugation restricted from $J$. Thus, writing $u_t=Jt^*J$ for $t\in\cU(Q)$, we have $th=hu_t$ there. The bijection $t\mapsto u_t$ converts \eqref{eq:1} to
+\begin{equation}\label{eq:3}
+\delta(t)=\norm{th-u_th}\to0,\qquad\Ad u_t\to0\ \text{ weakly on }L^2(N).
+\end{equation}
+
+\begin{slemma}
+There is a countable strong-star dense subgroup $G$ of $\cU(Q)$ consisting of entire analytic elements for $\sigma=\sigma^\rho$, and \eqref{eq:3} can be realized within $G$.
+\end{slemma}
+
+\begin{proof}
+Indeed $Q$ is $\sigma$-invariant by 1.3.4. For $b=b^*$ in $Q$, Gaussian averages
+\[
+(n/\pi)^{1/2}\int\exp(-ns^2)\,\sigma_s(b)\dd s
+\]
+converge boundedly strong-star to $b$. These ultraweak integrals are norm entire for $\sigma$, since translation of the Gaussian by a complex argument is entire in $L^1$. Exponentials of $\I$ times these averages approximate all unitaries by bounded selfadjoint logarithms and the exponential series.
+
+On bounded sets the metric from $x\mapsto(xh,x^*h)$ controls strong-star convergence in every normal action of $Q$. Indeed convergence on $h$ gives convergence on the dense commutant translates in its standard space, hence on all vectors implementing normal positive functionals.
+
+That standard space is separable since the unit ball of $Q$ is compact metrizable ultraweakly by separability of $Q_*$, and a countable ultraweakly dense list applied to $h$ has total span there. Select a countable dense set of the exponentials and generate $G$. Products and adjoints preserve entire analyticity.
+
+Both the left and right actions needed for \eqref{eq:3} are normal. Consequently approximation on each finite list of tests gives \eqref{eq:3} in $G$, still as a net. No separability of $L^2(N)$ is involved.
+\end{proof}
+
+\subsection{Uniform column estimates}
+
+A \emph{column} $a=(a_j)$ in $Q$ is finite with $\sum_ja_j^*a_j=1$. Write
+\[
+C_a(X)=\sum_ja_j^*Xa_j,\qquad d(a)=\Bigl\lVert\sum_ja_ja_j^*\Bigr\rVert,\qquad b_c(a)=\sup_{X\in R,\ \norm X\le1}\norm{[C_a(X),c]h}.
+\]
+The maps $C_a$ act continuously on $\cK$ by postcomposition since $Q$ commutes with $M$. For $t\in G$ we write $C_t$ for the column with the single entry $t$; thus $d(t)=1$.
+
+\begin{slemma}
+For each finite $F\subseteq G$, $d(a)$ and all $b_c(a)$, $c\in F$, can be made simultaneously arbitrarily small.
+\end{slemma}
+
+\begin{proof}
+Split $\sigma_{\I/4}(c)$ into real and imaginary parts for $c\in F$. Applying $\sigma_{-\I/4}$ to the resulting selfadjoints $b$ gives finitely many $v$ spanning $F$, with
+\[
+\sigma_{-\I/2}(v^*)=v .
+\]
+Put $A_0=\sum v^*v$. We solve the two required modular identities directly by a strip integral. Set
+\[
+L=-\int\frac{\sigma_{t-\I/4}(A_0)}{\cosh(2\pi t)}\dd t
+\]
+over the real line. This belongs to $Q$ and is entire because an entire orbit is uniformly bounded on each horizontal strip of finite width, by real isometry.
+
+For $F_0(z)=\sigma_z(A_0)$, integrate
+\[
+\frac{F_0(z)}{\sinh(2\pi z)}
+\]
+on rectangles with imaginary parts $\pm1/4$ and real parts $\pm r$. Apply the residue theorem after scalar evaluation. The vertical sides vanish as $r\to\infty$. The residue at zero is $A_0/(2\pi)$, and the two horizontal integrals together tend to
+\[
+\I\int\frac{F_0(t-\I/4)+F_0(t+\I/4)}{\cosh(2\pi t)}\dd t .
+\]
+Hence
+\[
+L+L^*=-A_0 .
+\]
+Also $\sigma_{-\I/2}(L^*)=L$ by translating the orbit inside the integral. Translating the preceding identity by $-\I/2$ gives
+\[
+L+\sigma_{-\I}(L^*)=-\sigma_{-\I/2}(A_0).
+\]
+Define
+\[
+\cL(X)=L^*X+XL+\sum v^*Xv .
+\]
+Then $\rho\cL=0$ on $R$. Indeed KMS moves the left multipliers to give $\rho$ of $X$ times
+\[
+\sigma_{-\I}(L^*)+L+\sum v\,\sigma_{-\I}(v^*)=0,
+\]
+since the sum is $\sigma_{-\I/2}(A_0)$. No analyticity of $X$ is needed.
+
+For $s>0$ take entries $1+sL$ and $\sqrt s\,v$, right multiplied by
+\[
+(1+s^2L^*L)^{-1/2}.
+\]
+Their unnormalized column square is $1+s^2L^*L$, so the normalized column gives a unital map
+\[
+T=\id+s\cL+O(s^2)
+\]
+in map norm by expansion.
+
+Compositions and finite convex averages are columns, by multiplying entries in reverse composition order and concatenating entries scaled by square roots of the weights.
+
+For a contraction $X$ in $R$ set
+\[
+Y=n^{-1}\sum_{0\le j<n}T^j(X).
+\]
+Then $\norm Y\le1$ and telescoping gives
+\[
+\norm{(T-\id)Y}\le2/n,\qquad\norm{\cL(Y)}\le2/(ns)+O(s).
+\]
+Expanding and using $L+L^*=-A_0$ gives
+\[
+\cL(Y^*Y)-\cL(Y^*)Y-Y^*\cL(Y)=\sum[v,Y]^*[v,Y].
+\]
+Applying $\rho$ yields
+\[
+\sum\norm{[v,Y]h}^2\le2\norm{\cL(Y)}.
+\]
+First decrease $s$ and then increase $n$. This proves the uniform commutator estimates for the averaging column $a$, since all targets in $F$ are fixed linear combinations of the $v$.
+
+Choose $k$ isometries $w_l$ in $Q$ with orthogonal ranges summing to $1$ by 1.3.2. Precompose $C_a$ with
+\[
+X\mapsto k^{-1}\sum_lw_l^*Xw_l .
+\]
+This preserves the estimates by contractivity on $R$. The new entries $w_la_j/\sqrt k$ have row square
+\[
+k^{-1}\sum_lw_l\Bigl(\sum_ja_ja_j^*\Bigr)w_l^*,
+\]
+of norm $d(a)/k$ by orthogonality. Increasing $k$ proves the claim.
+\end{proof}
+
+\begin{remark}
+The estimates are uniform over the unit ball of $R$, which is needed in 2.10. In this proof, proper infiniteness of $D$, through $Q=JDJ$, is used only in the last step, to obtain the isometries $w_l$; the argument works in type II$_\infty$ as well as in type III. No assumption on the centralizer of $\rho$ is made.
+\end{remark}
+
+\subsection{Common returns}
+
+\begin{slemma}
+There exists $\Phi\in\cK$ admitting both column returns $C_a\Phi\to\Phi$ with $d(a),b_c(a)\to0$ for every $c\in G$, and unitary returns $C_t\Phi\to\Phi$ along \eqref{eq:3} in $G$.
+\end{slemma}
+
+\begin{proof}
+In $\cK^\cK$ with the product topology and ordinary composition form $\cI$ by intersecting closures of sets of column actions satisfying arbitrary finite lists of positive upper tolerances on $d,b_c$.
+
+Form $\cZ$ similarly from all actions $C_t$, $t\in G$, with arbitrary positive tolerances on $\delta(t)$ and finitely many absolute matrix coefficients of $\Ad u_t$.
+
+These are nonempty compact sets by 2.4--2.5 and the finite intersection property.
+
+We have
+\[
+\cI\cI,\ \cI\cZ,\ \cZ\cI\subseteq\cI,\qquad\cZ\cZ\subseteq\cZ .
+\]
+For any finite tests of a composition, approximate the outer transformation at the true inner images first. Then approximate the inner transformation through that fixed continuous outer action. This works without continuity of limiting transformations. The following bounds justify imposing the extra tolerances in that order.
+
+For outer $a$ and inner $b$ the entries are $b_ka_j$. The row bound is at most $d(a)d(b)$, by summing
+\[
+b_k\Bigl(\sum_ja_ja_j^*\Bigr)b_k^* .
+\]
+The outer commutator bounds persist by contractivity. This gives $\cI\cI$ and $\cI\cZ$ since $d(t)=1$ for unitaries.
+
+For $\cZ\cI$ fix the outer $t\in G$ and let $Y=C_b(X)$ for $X$ in the unit ball of $R$. Then $\Delta=t^*Yt-Y$ satisfies
+\[
+\norm{\Delta h}\le b_t(b),\qquad\norm\Delta\le2 .
+\]
+For fixed $c\in G$ approximate $ch$ by $mh$, $m\in M$. Thus
+\[
+\norm{\Delta ch}\le2\norm{ch-mh}+\norm m\,b_t(b).
+\]
+It follows that $\norm{[\Delta,c]h}$ is uniformly small for suitable inner tolerances. Together with $b_c(b)$ this proves $\cZ\cI$.
+
+For $\cZ\cZ$ the outer $t$ and inner $s$ yield $C_{st}$, with
+\[
+u_{st}=u_tu_s,\qquad\delta(st)\le\delta(t)+\delta(s)
+\]
+by commutation of $s$ with $u_t$. After $t$ is fixed, the weak tests for $\Ad u_t\Ad u_s$ are finite tests for $\Ad u_s$.
+
+Right translations in $\cK^\cK$ are continuous. Every nonempty compact subsemigroup contains an idempotent. Indeed take a minimal nonempty compact subsemigroup $S$ by intersecting chains. For $s\in S$, $Ss$ is a compact subsemigroup, hence $Ss=S$. Now
+\[
+\{r\in S:rs=s\}
+\]
+is nonempty compact and a subsemigroup, hence all of $S$. In particular $s^2=s$.
+
+Take $q^2=q$ in $\cZ$ and $p^2=p$ in $\cI q$, a compact subsemigroup by the product inclusions. Then $pq=p$, so $qp\in\cI$ is idempotent and $q(qp)=qp$.
+
+Taking $\Phi=qp(\Phi_0)$ for any $\Phi_0\in\cK$ gives both returns by the defining closures.
+\end{proof}
+
+\begin{remark}
+In the step $\cZ\cI$, since $\Delta\in R$ commutes with $m\in M$ and $\norm c=1$,
+\[
+\norm{[\Delta,c]h}\le\norm{\Delta ch}+\norm{c\Delta h}\le2\norm{ch-mh}+(\norm m+1)\,b_t(b);
+\]
+choose $m$ first and then the inner tolerances. In the last step, $(qp)^2=q(pq)p=qp$, and $\Phi=qp(\Phi)$ and $\Phi=q(\Phi)$; so the column returns come from $qp\in\cI$ and the unitary returns from $q\in\cZ$, each with arbitrarily many finite side conditions.
+\end{remark}
+
+\subsection{Recording labels}
+
+\begin{slemma}
+Fix finitely many vectors $\eta_j\in H$ and a positive integer $n$. We may choose $t_1,\dots,t_n$ in $G$ meeting any finite return and displacement tolerances from 2.6, and effects $f_l\in A$ summing to $1$, with all
+\[
+\ip{\Phi(1-f_l)t_l\eta_j}{t_l\eta_j}
+\]
+arbitrarily small.
+\end{slemma}
+
+\begin{proof}
+For $\xi\in H$ put $\alpha_\xi=\omega_\xi\bar\Phi|_N$. Along the unitary returns separate the new vectors $t\eta_j$ from an old finite sum $\beta$ of such normal functionals.
+
+Approximate $\eta_j$ by $m_jh$ with $m_j\in M$. Then
+\[
+\norm{t\eta_j-m_ju_th}\le\norm{\eta_j-m_jh}+\norm{m_j}\,\delta(t).
+\]
+This uses commutation of $t$ with $m_j$. The order $m_ju_t$ is essential.
+
+Put
+\[
+\gamma(y)=\sum_j\beta(m_jym_j^*),\qquad\alpha'_t(y)=\alpha_h(u_t^*yu_t).
+\]
+The cone vector of $\alpha'_t$ is $(\Ad u_t)\sqrt{\alpha_h}$, so its inner product with $\sqrt\gamma$ tends to zero. By 1.3.3 and the triangle inequality,
+\[
+\norm{\alpha'_t-\gamma}\to1+\gamma(e).
+\]
+Consequently effects $p_t$ in $N$ can be chosen with
+\[
+\alpha'_t(p_t)\to1,\qquad\gamma(p_t)\to0 .
+\]
+Indeed for the selfadjoint difference its norm is the supremum of its values on selfadjoint contractions, by taking phased real parts, and these contractions are $2p-e$ for effects $p$. Taking approximate maximizers gives the two conclusions.
+
+For $s>0$ take the spectral projection
+\[
+f=\one_{(s,\infty)}\Bigl(\sum_jm_jp_tm_j^*\Bigr)
+\]
+in $N$. Then
+\[
+\beta(f)\le\gamma(p_t)/s,\qquad\norm{(e-f)m_jp_t^{1/2}}\le\sqrt s .
+\]
+The second bound follows by compressing the positive sum to $e-f$ and retaining its $j$-th summand.
+
+In a dilation of $\Phi$,
+\[
+\norm{\bar\pi(e-f)Vm_ju_th}\le\sqrt s+\norm{m_j}\sqrt{\alpha'_t(e-p_t)},
+\]
+by 2.2, inserting $p_t^{1/2}$ before $u_t$ and using
+\[
+(e-\sqrt{p_t})^2\le e-p_t .
+\]
+Choose the original approximations, then $s$, then a sufficiently late return. This makes $\beta(f)$ and all $\alpha_{t\eta_j}(e-f)$ arbitrarily small.
+
+At each new label use as $\beta$ the sum for all earlier vectors. Approximate each resulting binary effect by an effect $d_l$ in $A$ on these finitely many normal evaluations on $\Add$, using 1.3.2 and $\bar\Phi(e)=1$. Set $d_1=1$.
+
+Test in decreasing order with
+\[
+K_l=\sqrt{d_l}\,\sqrt{1-d_{l+1}}\cdots\sqrt{1-d_n},\qquad f_l=K_l^*K_l .
+\]
+Telescoping gives $\sum_lf_l=1$. On the original vector $Vt_l\eta_j$ each factor in $\pi(K_l)$ differs from the identity by at most the square root of its wrong-outcome mass in vector norm, since
+\[
+(1-\sqrt d)^2\le1-d
+\]
+for effects $d$. Telescoping the product of contractions bounds the total change by the sum of these errors.
+
+As $n$ was fixed first, the lost squared norm can be made arbitrarily small. This proves the assertion.
+\end{proof}
+
+\begin{remark}
+The two telescoping steps are explicit. With $\Gamma_l=\sqrt{1-d_{l+1}}\cdots\sqrt{1-d_n}$ (so $\Gamma_n=1$) we have $f_l=\Gamma_l^*\Gamma_l-\Gamma_{l-1}^*\Gamma_{l-1}$, and $\Gamma_0=0$ because $d_1=1$; the factors need not commute. For contractions $X_1,\dots,X_k$ and a vector $\xi$,
+\[
+X_1\cdots X_k-1=\sum_jX_1\cdots X_{j-1}(X_j-1),\qquad\text{so}\qquad\norm{(X_1\cdots X_k-1)\xi}\le\sum_j\norm{(X_j-1)\xi},
+\]
+which is why the estimates on the original vector suffice. The old functionals $\beta$ are fixed before each new return is chosen.
+\end{remark}
+
+\subsection{One random step}
+
+Enumerate $G$. At step $i\ge1$ write $\eps=\eps_i=2^{-i}$, and let $W$ run through all possible products
+\[
+W=w_{i-1}\cdots w_1
+\]
+from the preceding finite experiments, with empty product $1$.
+
+We construct a finite random unitary $w=w_i\in G$ independently of the preceding choices. Its mean return $\E\,C_w\Phi$ can be required to approximate $\Phi$ to any specified positive tolerances on finitely many matrix evaluations. The following construction and estimates hold with these requirements.
+
+Choose a returning column $a=a^{(i)}$ of length $d$ with $b_c(a)<\eps$ for the first $i$ group elements and every $W$. Its row bound $d(a)$ may be required as small as needed.
+
+Use $n$ labels $t_l$ from 2.7 with vectors $a_jWh$ and require
+\begin{equation}\label{eq:4}
+\ip{\Phi(1-f_l)t_la_jWh}{t_la_jWh}<\eps^2/(2d).
+\end{equation}
+We specify the order of choices below.
+
+Independently for each $l$ choose $j_l$ uniformly from $1,\dots,d$ and independently choose $z_l$ zero with probability $1-\eps$, otherwise a uniform fourth root of unity divided by $\sqrt\eps$.
+
+Set
+\[
+A_l=\sqrt{d/n}\;t_la_{j_l},\qquad S=\sum_lz_lA_l,\qquad P_i(X)=\sum_l\abs{z_l}^2A_l^*XA_l,
+\]
+\[
+B_i(X)=\E P_i(X)=\E S^*XS=n^{-1}\sum_lC_aC_{t_l}(X).
+\]
+The mean identities follow from the phases and $\E\abs{z_l}^2=1$. In particular $\E S^*S=1$.
+
+\subsection{Unitary replacement}
+
+\begin{slemma}
+For any prescribed finite list of unit vectors including all $Wh$, $w$ can be chosen as a function of the current outcome with
+\begin{equation}\label{eq:5}
+\bigl(\E\norm{(w-S)\xi}^2\bigr)^{1/2}\le\eps
+\end{equation}
+on the list, with any smaller prescribed positive tolerance allowed.
+\end{slemma}
+
+\begin{proof}
+We have
+\[
+\E A_l^*A_l=1/n,\qquad\E A_lA_l^*\le d(a)1/n .
+\]
+In $\E(S^*S)^2$ the fourth-root phases require each label to occur equally often in conjugated and unconjugated positions.
+
+Distinct diagonal pairs give $(1-1/n)1$.
+
+Distinct crossed pairs give at most $(1-1/n)d(a)1$, by conditioning on the independent entries in
+\[
+A_l^*A_kA_k^*A_l .
+\]
+All-equal terms total at most $d/(\eps n)$ times $1$ since $\E\abs{z_l}^4=1/\eps$ and
+\[
+(A_l^*A_l)^2\le(d/n)A_l^*A_l .
+\]
+Subtracting $1$ gives
+\begin{equation}\label{eq:6}
+\E(S^*S-1)^2\le\bigl(d(a)+d/(\eps n)\bigr)1 .
+\end{equation}
+For each outcome let $S=v\abs S$ in $Q$, $p=v^*v$, $q=vv^*$.
+
+If $p=0$ any unitary suffices for approximation on $\abs S\xi$.
+
+If $p$ is nonzero finite, $Q$ is II$_\infty$, $q$ is finite, and both complements are infinite and equivalent. Complete $v$ directly to a unitary.
+
+If $p$ is infinite, in either II$_\infty$ or III split $p$ into countably many orthogonal infinite projections. Choose a piece $r$ with $\norm{r\abs S\xi}$ arbitrarily small simultaneously on the finite list, by square summability.
+
+Both complements for $v(p-r)$ are infinite since they contain $r$ and $vrv^*$ respectively. Complete it to a unitary $w_0$. Then
+\[
+\norm{(w_0-v)\abs S\xi}\le2\norm{r\abs S\xi}.
+\]
+Approximate the completed unitary by $w\in G$ on the vectors $\abs S\xi$. Since
+\[
+w-S=w(1-\abs S)+(w-v)\abs S,\qquad(1-s)^2\le(1-s^2)^2\ \text{ for }s\ge0,
+\]
+the root mean square in \eqref{eq:5} is bounded by
+\[
+\sqrt{d(a)+d/(\eps n)}
+\]
+plus an arbitrarily small error. There are finitely many outcomes, so these choices can be made separately for each outcome and simultaneously on the whole vector list.
+
+For a contraction $X$ and unit test vectors $\xi,\eta$ the change in the expected coefficient of $S^*XS$ under replacement by $w$ is bounded by the sum of the two errors in \eqref{eq:5}, by Cauchy--Schwarz and $\E S^*S=1$.
+
+Thus normalize the mean-return tests, choose the replacement tolerance first, then $a$ with small enough $d(a)$ and $C_a\Phi$ close to $\Phi$ on those tests.
+
+Once $a$ is chosen require each $C_{t_l}\Phi$ close to $\Phi$ on the finitely many transformed tests with vectors $a_j\xi,a_j\eta$. Their tolerances can be decreased to account for summation over $j$. Then $B_i\Phi$ approximates $C_a\Phi$.
+
+This gives the asserted mean returns by taking each of the three errors below a third of the prescribed tolerance.
+\end{proof}
+
+\begin{remark}[order of the tolerances]
+The smaller tolerance allowed in \eqref{eq:5} must be prescribed \emph{before} the column $a$ and the number $n$ of labels are chosen: the bound $\sqrt{d(a)+d/(\eps n)}$ is made small first by the choice of $a$, with small $d(a)$, and then by the choice of $n$. For a fixed experiment it cannot be improved arbitrarily afterwards: for fixed $n$ the event that all phases $z_l$ vanish has probability $(1-\eps)^n$, and there $S=0$ and $\norm{(w-S)\xi}=1$. The order of choices used below is the one just described (see also the remark after 2.10). The computation above gives in fact
+\[
+\E(S^*S-1)^2\le\bigl((1-1/n)d(a)-1/n+d/(\eps n)\bigr)1,
+\]
+which implies \eqref{eq:6}. The case $S=0$ is included, and no independence between different entries of one column is used.
+\end{remark}
+
+\subsection{Predual estimates}
+
+For each contraction $x\in M$ write
+\[
+g_W(X)=\ip{XWh}{xWh}\ \text{ on }R,\qquad g=g_1 .
+\]
+
+\begin{slemma}
+The choices give, for every $W$ and every such $x$,
+\begin{equation}\label{eq:7}
+\E\norm{g_WP_i-g_WB_i}\le\eps .
+\end{equation}
+\end{slemma}
+
+\begin{proof}
+Approximate $a_jWh$ by $m_{(j,W)}h$, $m_{(j,W)}\in M$, to error $\delta$. Set $C=\max_{j,W}\norm{m_{(j,W)}}$.
+
+By imposing small displacements on every label,
+\[
+\xi=t_la_jWh
+\]
+differs from $m_{(j,W)}u_{t_l}h$ by at most $2\delta$. Replacing only the first vector of $\ip{X\xi}{x\xi}$ yields
+\[
+\ip{Xh}{u_{t_l}^*m_{(j,W)}^*x\xi}
+\]
+since $X$ commutes with $M$. The second vector has norm $\le C$ independently of $x,l,n$.
+
+The replacement in the sum and in its mean costs at most $4d\delta$ in expected predual norm, since the weights are $(d/n)\abs{z_l}^2$.
+
+The remaining centered sum is represented at $h$ by a sum of independent centered vectors, obtained by centering the indicated second vectors with those weights. Its expected norm squared is at most
+\[
+d^2C^2/(\eps n),
+\]
+by vanishing cross terms and $\E\abs{z_l}^4=1/\eps$. The norm of the resulting predual functional is bounded by the norm of its second vector.
+
+Thus the left side of \eqref{eq:7} is at most
+\[
+4d\delta+dC/\sqrt{\eps n}.
+\]
+After choosing $a$ as in 2.9 choose $\delta$ small, then the $m_{(j,W)}$, then $n$ large for \eqref{eq:5} and \eqref{eq:7}. Only now choose the returning labels and effects in \eqref{eq:4} with the indicated return and displacement tolerances, and finally the table of $w$ values.
+
+This table uses all possible prefixes, independently of which occurs. Estimate \eqref{eq:7} holds for each $x$ with the same numerical bound. We do not take the expectation of a supremum over $x$.
+\end{proof}
+
+For $g(1)=0$ one also has
+\begin{equation}\label{eq:8}
+\norm{g_WB_i}\le\eps+\norm{gC_a},\qquad\norm{gC_{a^{(i)}}}\to0 .
+\end{equation}
+Indeed for $Y=C_aC_{t_l}(X)$ with $X$ a contraction in $R$,
+\[
+\abs{g_W(Y)-g(Y)}\le\norm{[Y,W]h}<\eps
+\]
+by commutation of $x$ with $W$. Also $\norm{gC_aC_{t_l}}\le\norm{gC_a}$.
+
+For the limit, a failure would give a subsequence and contractions $X_i$ in $R$ with $\abs{g(C_{a^{(i)}}(X_i))}$ bounded away from zero. Take an ultraweak cluster subnet of their images.
+
+The limit $Y$ commutes with each $c\in G$ because $[Y,c]h=0$ by the commutator estimates, and $h$ separates $R$. Strong density of $G$ gives
+\[
+Y\in Q'\cap R=\C1,
+\]
+contradicting normality and centering of $g$.
+
+Only the stage group was enumerated.
+
+\begin{remark}[order of choices at step $i$]
+Collecting 2.8--2.10, the choices at step $i$ are made in this order: the tolerances for the mean returns and the replacement tolerance in \eqref{eq:5}; the column $a=a^{(i)}$, with $d(a)$ small, $b_c(a)<\eps$ for the first $i$ elements of $G$ and for all possible prefixes $W$, and $C_a\Phi$ close to $\Phi$; then $\delta$ and the $m_{(j,W)}$; then $n$; then the labels $t_l$ and effects $f_l$ of 2.7, with \eqref{eq:4} and the return and displacement tolerances; finally the table of values of $w$. There is no circularity: the norms of the $m_{(j,W)}$ may be large, but they are fixed before $n$ is chosen, and increasing $n$ imposes no new condition on the column already chosen.
+\end{remark}
+
+\subsection{A single law}
+
+At a finite horizon $m$ take independent step choices and put
+\[
+\Lambda_i=C_{w_m\cdots w_{i+1}}\Phi\qquad\text{for }0\le i\le m .
+\]
+Fill later slots with $\Phi$ and arbitrary fixed outcomes.
+
+On the compact product of the finite outcome spaces and the copies of $\cK$ take a weak$^*$ cluster subnet of these laws with $m\to\infty$. By 1.3.1 the resulting law is a Radon probability.
+
+It has the prescribed independent finite outcome marginals. For each $i$, $\Lambda_i$ is independent of the outcomes through $i$, and
+\begin{equation}\label{eq:9}
+\Lambda_0=C_{w_iW}\Lambda_i\quad\text{almost surely}.
+\end{equation}
+Independence passes by testing continuous functions against the finitely many prefix indicators and using uniqueness of Radon measures. The identity holds eventually at finite horizons since $C_tC_s=C_{st}$. Its graph is closed by continuity for fixed products, so the limit gives it full mass.
+
+Impose the following mean-return tests recursively. For each evaluation $F$ in \eqref{eq:4} at step $i$, replacing $\Phi$ by the argument of $F$, at every $k>i$ require
+\[
+\abs{F(C_U\,\E\,C_{w_k}\Phi)-F(C_U\Phi)}<2^{i-k}\eps_i^2/(2d_i)
+\]
+for every $U=w_{k-1}\cdots w_{i+1}$, where $d_i$ is the step $i$ column length.
+
+These are finitely many tests at $k$, all known before the choices there. They are permissible by 2.8--2.10.
+
+Increasing a horizon from $k-1$ to $k$ changes the expectation of $F(\Lambda_i)$ by at most this tolerance by independence. Starting at $m=i$ and summing the tolerances, then passing to the cluster law by continuity, gives
+\begin{equation}\label{eq:10}
+\E\ip{\Lambda_i(1-f_l)t_la_jWh}{t_la_jWh}\le\eps^2/d
+\end{equation}
+for each possible $l,j,W$ at step $i$.
+
+This is an integrated estimate over the suffix law.
+
+\begin{remark}
+The finite experiments can be chosen independently because each table of values is prepared for every possible earlier prefix. The error budget is $\sum_{k>i}2^{i-k}=1$ times $\eps_i^2/(2d_i)$, which together with the initial error in \eqref{eq:4} gives \eqref{eq:10}. Independence of $\Lambda_i$ from the finite prefix passes to the limit by multiplying continuous test functions on $\cK$ by the clopen outcome indicators, and uniqueness of Radon measures extends this to Borel tests; no disintegration or regular conditional probability on a nonmetrizable space is used. This constructs one law, and so one marginal of $\Lambda_0$; no law is chosen in dependence on $g$.
+\end{remark}
+
+\subsection{Conditional defect bound}
+
+Fix a centered $g$ from 2.10. For a possible $W$ and any suffix $\Psi\in\cK$ set
+\[
+r(\Psi,W)=n^{-1}\sum_{l,j}\ip{\Psi(1-f_l)t_la_jWh}{t_la_jWh}.
+\]
+By \eqref{eq:10},
+\[
+\E\,r(\Lambda_i,W)\le\eps^2
+\]
+for each fixed $W$.
+
+\begin{slemma}
+For the finite current average $\E_i$,
+\begin{equation}\label{eq:11}
+\E_i\,D_g(C_{wW}\Psi)\le4\eps+4\sqrt{2r(\Psi,W)}+\sqrt\eps+\norm{gC_a}.
+\end{equation}
+\end{slemma}
+
+\begin{proof}
+Choose a minimal dilation $\Psi=V^*\pi(\cdot)V$ for this calculation. The isometry $VwW$ has range $VH$, so its dilation with $\pi$ is minimal as well.
+
+By 2.2 the coefficient to be bounded uniformly for effects $T\in\pi(A)'$ is
+\[
+\ip{TVwWh}{\bar\pi(x)VwWh}.
+\]
+Use the isometry
+\[
+U\xi=\sum_l\pi(\sqrt{f_l})\xi\otimes e_l
+\]
+with the coordinate basis of $\C^n$. It intertwines $T$ with $T\otimes1$. Put
+\[
+X=U\bar\pi(x)U^*,\qquad\eta_l=VA_lWh,\qquad\zeta=\sum_lz_l\eta_l\otimes e_l .
+\]
+The coefficient is
+\[
+\ip{(T\otimes1)y}{Xy},\qquad y=UVwWh .
+\]
+Here $X$ is a contraction fixed before the current experiment. The formula does not require $x$ to commute with the record effects.
+
+First replace $y$ by $\zeta$. The first change, to $UVSWh$, costs at most $\eps$ in root mean square by \eqref{eq:5}. For the second, phases eliminate cross terms, and
+\[
+\norm{U\eta_l-\eta_l\otimes e_l}^2\le2\ip{\pi(1-f_l)\eta_l}{\eta_l}
+\]
+by $\sqrt{f_l}\ge f_l$.
+
+The expected sum of these squared errors weighted by $\abs{z_l}^2$ is at most $2r(\Psi,W)$, since the multiplier $d/n$ in $A_l$ and the uniform probability $1/d$ for $j_l$ give $1/n$.
+
+Thus the conditional root mean square change is at most
+\[
+\eps+\sqrt{2r(\Psi,W)}.
+\]
+Both vectors have second moment one, since
+\[
+\sum_l\E_i\norm{\eta_l}^2=1
+\]
+and $\E\abs{z_l}^2=1$ independently of the indices. The conditional expected uniform coefficient error is therefore at most
+\[
+2\eps+2\sqrt{2r}
+\]
+by Cauchy--Schwarz.
+
+In the diagonal terms of $\ip{(T\otimes1)\zeta}{X\zeta}$ replace each $\eta_l\otimes e_l$ back by $U\eta_l$. The cost is bounded by the sum of
+\[
+2\abs{z_l}^2\norm{\eta_l}\,\norm{U\eta_l-\eta_l\otimes e_l},
+\]
+hence in expectation by $2\sqrt{2r}$ by weighted Cauchy--Schwarz.
+
+The resulting sum is
+\[
+\sum_l\abs{z_l}^2\ip{TVA_lWh}{\bar\pi(x)VA_lWh}=g_WP_i(V^*TV)
+\]
+since $\bar\pi(x)V=Vx$ and $x$ commutes with $A_l$.
+
+As $V^*TV$ is a contraction in $R$, \eqref{eq:7} and \eqref{eq:8} bound the expected supremum of its absolute value by
+\[
+2\eps+\norm{gC_a}.
+\]
+For the off-diagonal terms use the blocks $X_{lk}$ of $X$. By contractivity of $T$ their absolute value is at most
+\[
+\norm\zeta\Bigl(\sum_{l:\,z_l\ne0}\Bigl\lVert\sum_{k\ne l}z_kX_{lk}\eta_k\Bigr\rVert^2\Bigr)^{1/2}.
+\]
+This removes $T$ before any averaging.
+
+Conditional on the indices $j_k$ the phases eliminate distinct $k$ terms, and activation of $l$ is independent of $z_k$ for $k\ne l$. Thus the expected square of the second factor is
+\[
+\eps\sum_{l\ne k}\E_i\norm{X_{lk}\eta_k}^2\le\eps\sum_k\E_i\norm{\eta_k}^2=\eps .
+\]
+The inequality uses $\sum_l\norm{X_{lk}\eta_k}^2\le\norm{\eta_k}^2$, since $X$ is a contraction.
+
+Cauchy--Schwarz gives $\sqrt\eps$ even for outcome-dependent effects. Adding the replacement, diagonal and off-diagonal errors proves \eqref{eq:11}.
+\end{proof}
+
+\begin{remark}
+The squared record error for each label is exactly $2\norm{\eta_l}^2-2\ip{\pi(\sqrt{f_l})\eta_l}{\eta_l}$. The supremum over effects in \eqref{eq:11} is legitimate even if a maximizing effect depends on every outcome, because the off-diagonal estimate removes $T$ pointwise, before any average is taken.
+\end{remark}
+
+\subsection{Integration and the common point}
+
+The left side of \eqref{eq:11} is a finite average of Borel functions by 2.3. The right side uses continuous $r$. No measurable choice of dilations is required.
+
+Integrate using \eqref{eq:9}, independence and
+\[
+\E\sqrt r\le\sqrt{\E r}\le\eps
+\]
+for each prefix. This gives
+\[
+\E\,D_g(\Lambda_0)\le(4+4\sqrt2)\eps_i+\sqrt{\eps_i}+\norm{gC_{a^{(i)}}}\to0 .
+\]
+The left side uses the same law for every $i$. Thus each fixed centered vector test has zero integral. In particular no pointwise smallness of the suffix error was assumed.
+
+For $x\in M$ let
+\[
+f_x(X)=\ip{Xh}{xh}.
+\]
+These functionals separate $R$ since $Mh$ is dense and $h$ separates $R$. Their span is norm dense in $R_*$ by Hahn--Banach.
+
+Apply the bounded projection
+\[
+f\mapsto f-f(1)\omega_h
+\]
+to this span. Each image
+\[
+f_x-f_x(1)\omega_h
+\]
+is $f_y$ with $y=x-\ip{xh}h1$, and is a centered test after rescaling $y$ to a contraction. Hence centered tests alone have dense span in the centered predual.
+
+Subadditivity, absolute homogeneity and the Lipschitz bound in 2.3 give zero integral for every fixed centered $g$.
+
+The space
+\[
+\{ebeh:b\in B\}
+\]
+is norm dense in $H$ since the compressed linear space is ultraweakly dense in $M$ and $Mh$ is dense. Thus $\dens H\le\kappa$.
+
+The trace-class quotient gives $\dens R_*\le\kappa$ by finite-rank approximation. Matrix coordinates on dense subsets of $A$ and $H$ separate points of compact $\cK$, so its weight is at most $\kappa$.
+
+Choose a norm dense family of centered normal functionals of size at most $\kappa$. For these $g$ and positive rational $s$ the sets
+\[
+\{\Psi\in\cK:D_g(\Psi)\ge s\}
+\]
+are closed and null for the one Radon marginal of $\Lambda_0$.
+
+Since $\kappa$ is infinite there are at most $\kappa$ such sets. \MC\kappa\ gives a point outside their union. By 2.3 all centered defects vanish there.
+
+Consequently every compressed commutant effect $V^*TV$ at this point is scalar, since the centered normal functionals annihilate precisely $\C1$.
+
+\begin{remark}
+The proof does not pass small defects through a weak limit of laws, which would have the wrong semicontinuity direction; it passes continuous record tests to the limit and proves the defect estimate afterwards. The vectors $ebeh$ form a linear subspace that is weakly dense by normality of the vector evaluations, hence norm dense. The matrix coordinates define a continuous injection of $\cK$ into a product of at most $\kappa$ compact metrizable coordinate spaces, which is a topological embedding by compactness; this gives the weight bound. No regularity of $\kappa$ is used.
+\end{remark}
+
+\subsection{Purity contradiction and conclusion of the exclusion lemma}
+
+For the common point take a minimal dilation $V^*\pi(\cdot)V$. The vector $Vh$ is cyclic since the closed $\pi(A)$-cyclic subspace generated by $Vh$ reduces $\pi(A)$, hence contains
+\[
+\bar\pi(M)Vh=VMh
+\]
+and therefore $VH$. Minimality finishes the cyclicity assertion.
+
+For the state
+\[
+\alpha=\omega_{Vh}\pi
+\]
+every positive functional $\lambda\le\alpha$ is implemented by an effect $T\in\pi(A)'$ by the scalar case of 2.3.
+
+We have $V^*TV=c1$, with $c=\lambda(1)$. Formula \eqref{eq:2} gives, for $b\in B$,
+\[
+\lambda(b)=\lambda(1)\chi(b),\qquad\chi(b)=\ip{ebeh}h .
+\]
+Thus $\chi$ is pure by 1.6.
+
+But take a nontrivial projection $p\in Q\subseteq R$. The positive minorant
+\[
+b\mapsto\ip{ebeph}h
+\]
+of $\chi$ cannot be proportional to $\chi$. Indeed proportionality would give
+\[
+\ip{y(p-c1)h}h=0
+\]
+for all $y\in M$ by normal extension to the bidual corner. Density of $Mh$ gives $(p-c1)h=0$, and separation of $h$ for $R$ forces $p=c1$, a contradiction.
+
+The supposition \eqref{eq:1} is therefore impossible. This proves 2.1 for every properly infinite expected irreducible continuous separable-predual stage, including II$_\infty$.
+
+\section{Status of the reduction and further inputs}
+
+\subsection{The conclusion available for Sections~4--8}
+
+\begin{scor}
+For every $\kappa$-pair with $\kappa<\mRad$, every genuine $\sigma$-finite corner as in 2.1, every properly infinite good stage $D$ in that corner, and every faithful normal $\theta$ on $D$, there exist a displacement tolerance $\delta>0$ and finitely many matrix-coefficient tests on $L^2(N)$ such that the corresponding weak-zero tolerances cannot all be met by a unitary $u\in D$ with
+\[
+\norm{u\sqrt\theta-\sqrt\theta u}<\delta .
+\]
+\end{scor}
+
+Indeed otherwise directing by finite test lists and decreasing positive tolerances would construct exactly the excluded net.
+
+The reduction through \Mc{Lemmas~2.2, 4.3, 2.6 and~4.4}, the finite matrix compressions of 8.2 and \Mc{Proposition~4.9} requires stage fixing maps for a cofinal family of good stages. No fixing map for an individual continuous stage has been assumed in the exclusion proof.
+
+The construction has used \MC\kappa\ through the purity input and through the single Radon law in 2.13. It has used neither a category axiom nor a partition theorem for factors.
+
+The remaining implication from exclusion to the stage fixing maps, including stabilization for finite stages, is proved in Sections~4--8.
+
+\subsection{Additional published inputs}
+
+We retain the notation and reductions of 1.1--1.6, including the replacement $A=C^*(B,a)$, and use the exclusion lemma 2.1 and its consequence 3.1.
+
+The following supplement the published inputs of 1.3. Exact theorem numbers where omitted have not been verified. Theorem, chapter and item numbers, where given, including those of~\cite{connes}, have not been compared with the published editions; the AI referee sessions mark them as not verified. The item numbers of~\cite{hiai} quoted below are those cited in~\cite{M}; they have not been checked independently against the published edition.
+
+\subsubsection{Representations, normality and factor structure}
+
+\cite{takI}. A state of a unital C$^*$-algebra is pure exactly when its cyclic representation is irreducible. Cyclic representations of the same state are unitarily equivalent with their cyclic vectors matched.
+
+For a unital selfadjoint operator algebra its ultraweak closure is its bicommutant. On bounded sets strong convergence implies ultraweak convergence.
+
+A normal positive functional on a von Neumann algebra has a least projection of full mass, its support, and is faithful on that corner. A nonzero von Neumann algebra with separable predual admits a faithful normal state.
+
+A positive map between von Neumann algebras is normal exactly when it preserves bounded increasing positive suprema.
+
+In a factor any two projections are comparable by subequivalence. A factor with a minimal projection is type I. A continuous factor is either type II, finite or properly infinite according as its type is II$_1$ or II$_\infty$, or type III.
+
+A semifinite von Neumann algebra admits a faithful normal semifinite trace.
+
+\subsubsection{Standard forms and modular operators}
+
+\cite{haag75} and \cite[Chapter~VIII]{takII}. In any standard form the operation $\xi\mapsto v\xi v^*$ preserves the natural cone for every algebra element $v$.
+
+For a faithful normal state $\theta$, $h=\sqrt\theta$ and modular operator $\Delta$, we have for every algebra element $x$
+\[
+\Delta^{\I t}xh=\sigma^\theta_t(x)h,\qquad\Delta^{1/2}xh=hx .
+\]
+The second identity follows from $J\Delta^{1/2}xh=x^*h$.
+
+For a faithful normal trace state the standard space is the tracial completion with ordinary left and right multiplication.
+
+\subsubsection{Discrete decomposition}
+
+\cite[Th\'eor\`emes 4.4.1(b), 5.3.1]{connes} for discrete decomposition. See also \cite[Theorems 10.19--10.20]{hiai} in the numbering cited in~\cite{M}.
+
+Every type III factor with separable predual is III$_\lambda$ for exactly one $\lambda\in[0,1]$. For $0\le\lambda<1$ it is normally isomorphic to $T\rtimes_\alpha\Z$ for a semifinite von Neumann algebra $T$ and an automorphism $\alpha$ of $T$. In type III$_0$ the algebra $T$ need not be a factor; this is allowed in 6.2.
+
+\subsubsection{Approximate transitivity}
+
+\cite{cs}. For faithful normal states $\varphi,\psi$ on a III$_1$ factor with separable predual and $\eps>0$ there is a unitary $u$ with
+\[
+\norm{\varphi(u^*\cdot u)-\psi}<\eps .
+\]
+Replacing $u$ by $u^*$ reverses the orientation. The inputs 3.2.3 and 3.2.4 are applied only to factors with separable predual (stages, and factors isomorphic to their nonzero corners), never to the possibly nonseparable ambient factor or to $N$.
+
+\subsubsection{Spectral calculus and Fourier inversion}
+
+\cite{rs}, spectral theorem, and \cite[Chapter~9]{rudinRCA}. For a selfadjoint operator $L$ its spectral measure gives
+\[
+\norm{f(L)\xi}^2=\int\abs f^2\dd\mu_\xi
+\]
+whenever the right side is finite. Spectral multiplication agrees with multiplication of functions on its natural domain.
+
+For $f$ smooth of compact support on $\R$ there is a Schwartz function $k$ with
+\[
+f(s)=\int k(t)\exp(\I ts)\dd t .
+\]
+Consequently $f(L)=\int k(t)\exp(\I tL)\dd t$ weakly.
+
+\section{Stabilization}
+
+\subsection{Preservation of separation}
+
+\begin{slemma}
+Let $B\subseteq A$ be a $\kappa$-pair, $\kappa$ infinite, $\kappa<\mRad$. For $C=B,A$ let $C_s$ be the unitization of $C\otimes\mathbb K(\ell^2)$, using the spatial tensor product. Then $B_s\subseteq A_s$ is a $\kappa$-pair.
+\end{slemma}
+
+\begin{proof}
+Finite rational complex sums of tensors from dense lists, together with rational complex scalar terms, give the density bound because $\mathbb K(\ell^2)$ is separable.
+
+In any unital representation of $C_s$ the ideal acts nondegenerately on the closure of its range and by zero on the orthogonal complement. The latter part acts through the quotient character.
+
+On the former the matrix units $1\otimes e_{ij}$ identify the space with $H_1\otimes\ell^2$ by sending $\xi\otimes e_i$ to the image of $\xi$ under $1\otimes e_{i1}$, for $\xi$ in the first diagonal space $H_1$.
+
+Thus $c\otimes e_{ij}$ acts as $\pi(c)\otimes e_{ij}$, where $\pi$ is the first-corner representation. The commutant of the represented ideal is $\pi(C)'\otimes1$.
+
+Hence a pure state of $A_s$ other than the quotient character comes from an irreducible $\pi$ of $A$ and a unit vector in $H_\pi\otimes\ell^2$.
+
+Its restriction to $B_s$ has irreducible representation because $\pi|_B$ is irreducible by the proof of \Mc{Lemma~2.3(a)}.
+
+The common projections
+\[
+1\otimes\sum_{i\le n}e_{ii}
+\]
+have values tending to one in this vector state, distinguishing its restriction from the quotient character.
+
+Suppose two non-character pure states agree on $B_s$. Their restricted representations are irreducible, hence cyclic at their respective unit vectors.
+
+The cyclic intertwiner matching the vectors intertwines the common matrix units, so has form $W\otimes1$ with
+\[
+W\pi_1(b)=\pi_2(b)W\qquad(b\in B).
+\]
+For every unit vector $\xi$ in the first representation space the pure states of $A$ at $\xi$ and $W\xi$ agree on $B$. Separation gives equality on $A$.
+
+Polarization gives
+\[
+W\pi_1(a)=\pi_2(a)W\qquad(a\in A).
+\]
+Thus $W\otimes1$ intertwines the original representations and matches their vectors. The pure states agree on $A_s$.
+\end{proof}
+
+\begin{remark}
+The stabilized pair has the same infinite cardinal $\kappa$. The argument requires neither a separable original representation nor a general claim that stabilization preserves arbitrary separation properties of states, and it does not assume that the two representing vectors are elementary tensors.
+\end{remark}
+
+\subsection{Biduals and the stabilized stage}
+
+\begin{slemma}
+Suppose $M=e\Bdd e$ is $\sigma$-finite, $N=e\Add e$ and $D\subseteq M$ is a good stage. For any nonzero projection $p\in D$ the stabilized pair has a corner and a properly infinite good stage given by
+\[
+M_s=pMp\vt\BB(\ell^2),\qquad N_s=pNp\vt\BB(\ell^2),\qquad D_s=pDp\vt\BB(\ell^2)\subseteq M_s .
+\]
+\end{slemma}
+
+\begin{proof}
+The common increasing projections of 4.1 have the same supremum under the normal bidual inclusion.
+
+In each universal representation this supremum is the central projection supporting the ideal summand. By the matrix description of 4.1 that summand of $C_s^{**}$ is
+\[
+C^{**}\vt\BB(\ell^2).
+\]
+Indeed the first-corner representation extends faithfully to $C^{**}$ since every cyclic representation of $C$ occurs there by amplifying it and taking the first-coordinate cyclic vector.
+
+Taking bicommutants gives the assertion, with the remaining summand scalar.
+
+On the ideal summands the inclusion is the amplified bidual inclusion by agreement on elementary matrices and normality.
+
+Compression by $p\otimes1$ in the common ideal summand gives exactly the displayed corners since $p\le e$.
+
+The expectation $M\to D$ restricts by bimodularity to a faithful normal expectation $pMp\to pDp$.
+
+It amplifies entrywise. On each finite matrix block this is a normal UCP map. Compatible blocks of uniformly bounded norm give a bounded operator by testing finite-support vectors, belonging to the spatial product by strong convergence of finite compressions.
+
+Block testing proves complete positivity and preservation of bounded increasing positive suprema. Faithfulness follows from the diagonal entries since a positive operator with zero diagonal blocks vanishes.
+
+For irreducibility take partial isometries $v_i$ in $D$ including $p$, with
+\[
+v_i^*v_i\le p
+\]
+and mutually orthogonal range projections summing to $1$. A maximal such family works by comparison in the factor $D$.
+
+If $x\in pMp$ commutes with $pDp$, the bounded block diagonal sum
+\[
+y=\sum_iv_ixv_i^*
+\]
+commutes with $D$. Indeed testing each pair of range blocks reduces this assertion to commutation of $x$ with $v_i^*Dv_j\subseteq pDp$.
+
+Thus $y$ is scalar by irreducibility of $D$ in $M$. Its $p$-block $x$ is scalar.
+
+Commutation with the amplified matrix units now proves
+\[
+D_s'\cap M_s=\C1 .
+\]
+In particular $D_s$ is a factor.
+
+It is properly infinite by its matrix units and continuous since its first corner $pDp$ has no minimal projection. Indeed a minimal projection of $D_s$ would, by comparison, yield a minimal projection in this nonzero corner.
+
+Its predual is separable by representing $pDp$ on a corner of $L^2(D)$ and amplifying by $\ell^2$, using the separability argument of 2.4 and the trace-class quotient of 1.3.2.
+
+A strictly positive weighted sum of faithful normal diagonal states gives $\sigma$-finiteness of $M_s$.
+
+Consequently 3.1 applies to $D_s$ for every faithful normal state, including when $D$ was finite.
+
+No accessibility hypothesis for the stabilized representation is needed. The genuine $\kappa$-pair, its bidual corner and the specified good stage are already available.
+\end{proof}
+
+\section{Overlap and invariant extension}
+
+\subsection{Local overlap}
+
+Let $S\subseteq Y$ be a unital normal inclusion of von Neumann algebras, $\theta$ a faithful normal state on $S$ and $h=\sqrt\theta$. Write $U_u\xi=u\xi u^*$ in either standard space for $u\in\cU(S)$.
+
+\begin{slemma}
+Absence of a net with
+\[
+\norm{U_uh-h}\to0,\qquad U_u\to0\ \text{ weakly on }L^2(Y)
+\]
+implies that some unit cone vector $\eta\in L^2(Y)$ and $\delta,d>0$ satisfy
+\begin{equation}\label{eq:12}
+\dist\Bigl(0,\overline{\conv}\{U_u\eta:\norm{U_uh-h}<\delta\}\Bigr)\ge d .
+\end{equation}
+\end{slemma}
+
+\begin{proof}
+Suppose otherwise. Given finitely many cone vectors $\xi_j$ use their normalized sum and any prescribed $\delta>0$.
+
+The zero sum case is trivial by nonnegativity of cone inner products.
+
+A convex combination of conjugates of the normalized sum with arbitrarily small norm, paired with that normalized sum, makes the weighted average of
+\[
+\sum_{j,k}\ip{U_u\xi_j}{\xi_k}
+\]
+arbitrarily small.
+
+All terms are nonnegative by invariance and self-duality of the cone. Hence one admissible $u$ makes every coefficient simultaneously small.
+
+The complex span of the cone is dense by self-duality. Approximation by finite linear combinations and unitarity therefore give arbitrary finite weak-zero tests on $L^2(Y)$.
+
+Directing by finite test lists and decreasing positive tolerances constructs the forbidden net.
+
+This proves \eqref{eq:12}.
+\end{proof}
+
+\subsection{Projection estimate}
+
+\begin{slemma}
+Under \eqref{eq:12} there are a unit cone vector $z\in L^2(Y)$ and $C\ge1$ such that
+\begin{equation}\label{eq:13}
+\norm{xz-zx}\le C\norm{xh-hx}\qquad(x\in S).
+\end{equation}
+\end{slemma}
+
+\begin{proof}
+In $L^2(S)\oplus L^2(Y)$ project $(Lh,0)$, $L>0$, onto the closed convex hull of all simultaneous conjugates
+\[
+(U_uh,U_u\eta),\qquad u\in\cU(S).
+\]
+Write $(v,w)$ for the projection.
+
+The nearest point exists uniquely by the parallelogram identity on minimizing sequences.
+
+Metric projection $P$ is nonexpansive. Indeed a nearest point satisfies
+\[
+\Rea\ip{\xi-P\xi}{a-P\xi}\le0
+\]
+for every $a$ in the closed convex set by variation along the segment. Adding the corresponding inequalities for two nearest points proves
+\[
+\norm{P\xi-P\zeta}^2\le\Rea\ip{\xi-\zeta}{P\xi-P\zeta}.
+\]
+The projection commutes with simultaneous conjugation by uniqueness and invariance of the set.
+
+Comparison with $(h,\eta)$ gives
+\[
+\norm v^2+\norm w^2+2L(1-\Rea\ip vh)\le2 .
+\]
+In approximating convex combinations the upper limit of the total weight of terms with displacement at least $\delta$ is at most
+\[
+2/(L\delta^2),
+\]
+since squared displacement equals
+\[
+2(1-\Rea\ip{U_uh}h).
+\]
+Normalize the remaining terms and use \eqref{eq:12}. The triangle inequality gives
+\[
+\norm w\ge d-(1+d)\,2/(L\delta^2)>0
+\]
+for $L$ sufficiently large.
+
+Also $w$ belongs to the cone by closed convexity.
+
+Equivariance and nonexpansiveness give
+\[
+\norm{uw-wu}\le L\norm{uh-hu}.
+\]
+Differentiate at zero for $u=\exp(\I tx)$ with $x$ selfadjoint. This gives the corresponding inequality for selfadjoint $x$.
+
+On a cone vector the commutator norms for $x$ and $x^*$ agree by conjugation $J$. Thus each of the commutator norms for $\Rea x$ and $\Ima x$ on $h$ is bounded by $\norm{xh-hx}$.
+
+Splitting $x$ into real and imaginary parts proves \eqref{eq:13} with
+\[
+z=w/\norm w,\qquad C=\max(1,2L/\norm w).
+\]
+\end{proof}
+
+\begin{remark}
+The differentiation is legitimate for bounded selfadjoint $x$: one differentiates the vectors $\exp(\I tx)\xi\exp(-\I tx)$ first. No linearity of the metric projection is used.
+\end{remark}
+
+\subsection{Domination}
+
+\begin{slemma}
+If $S$ is a $\sigma$-finite properly infinite continuous factor, \eqref{eq:13} implies
+\begin{equation}\label{eq:14}
+\psi=\omega_z|_S\le C^2\theta .
+\end{equation}
+\end{slemma}
+
+\begin{proof}
+Given a projection $a\in S$ choose mutually orthogonal infinite projections $q_n$, each equivalent to $1$ by 1.3.2.
+
+Restrict isometries onto $q_n$ to initial projection $a$ to obtain partial isometries $x_n$ with
+\[
+x_n^*x_n=a,\qquad x_nx_n^*=b_n\le q_n .
+\]
+This choice works for infinite $a$ in II$_\infty$ as well as for finite $a$.
+
+Since $\norm{zx_n}=\norm{x_n^*z}$ by $J$, inequality \eqref{eq:13} gives
+\[
+\sqrt{\psi(a)}=\norm{x_nz}\le C\bigl(\norm{x_nh}+\norm{hx_n}\bigr)+\norm{zx_n}=C\bigl(\sqrt{\theta(a)}+\sqrt{\theta(b_n)}\bigr)+\sqrt{\psi(b_n)}.
+\]
+The terms involving $b_n$ tend to zero by orthogonality and normality.
+
+Therefore $\psi(a)\le C^2\theta(a)$.
+
+Finite positive linear combinations of spectral projections approximate every positive element in norm. This proves \eqref{eq:14}.
+\end{proof}
+
+\subsection{Invariant extension}
+
+\begin{sprop}
+For $D\subseteq M\subseteq N$ as in 4.2 and any subgroup $H_0\subseteq\cU(D)$, every $H_0$-invariant $\gamma\in D_*^+$ has an $H_0$-invariant extension in $N_*^+$.
+\end{sprop}
+
+\begin{proof}
+First take any nonzero invariant $\delta\in D_*^+$ and put $p=s(\delta)$.
+
+Invariance and uniqueness of support give $up=pu$ for $u\in H_0$.
+
+In 4.2 choose a diagonal faithful normal state $\omega$ of $\BB(\ell^2)$ with strictly positive weights. Use on $D_s$ the faithful normal state
+\[
+\theta=\bigl(\delta|_{pDp}/\delta(1)\bigr)\otimes\omega .
+\]
+Apply 3.1 and 5.1--5.3 to $S=D_s$, $Y=N_s$.
+
+For $u\in H_0$ the unitary $up\otimes1$ of $D_s$ preserves $\theta$. Uniqueness of its cone vector implies that this unitary commutes with $\sqrt\theta$.
+
+Hence \eqref{eq:13} makes it commute with $z$.
+
+Define on $N$
+\[
+b(y)=\delta(1)\,C^{-2}\ip{(pyp\otimes1)z}z .
+\]
+This is normal and positive and has mass $\delta(1)/C^2>0$.
+
+Commutation of $u$ with $p$ and of $up\otimes1$ with $z$ gives
+\[
+b(u^*yu)=b(y).
+\]
+For $x\in D$ positive, \eqref{eq:14} gives
+\[
+b(x)\le\delta(1)\,\theta(pxp\otimes1)=\delta(x),
+\]
+using $\delta(pxp)=\delta(x)$.
+
+We have thus obtained a nonzero invariant normal positive functional $b$ with $b|_D\le\delta$, for every nonzero invariant residual functional $\delta$.
+
+Now order the invariant $\alpha\in N_*^+$ satisfying $\alpha|_D\le\gamma$ by positive difference.
+
+Zero belongs. Each nonempty chain directed upwards is norm Cauchy since for $\alpha_i\le\alpha_j$,
+\[
+\norm{\alpha_j-\alpha_i}=\alpha_j(1)-\alpha_i(1),
+\]
+and the masses increase to a supremum bounded by $\gamma(1)$.
+
+The predual norm limit is an admissible upper bound, by norm closedness of positivity, invariance and the restriction inequality.
+
+Take a maximal $\alpha$ by Zorn's lemma.
+
+If $\delta=\gamma-\alpha|_D$ were nonzero it would be an invariant normal positive functional on $D$. The preceding construction would give a $b$ for which $\alpha+b$ is strictly larger and admissible.
+
+This contradiction proves $\alpha|_D=\gamma$.
+\end{proof}
+
+\begin{remark}
+This includes nonfaithful $\gamma$ and finite $D$: the stabilization of 4.2 is what makes exclusion available for the corner $pDp$ of an arbitrary support $p$. The original separating pair, with $\kappa<\mRad$, remains an essential hypothesis of 5.4 through 4.2 and 3.1.
+\end{remark}
+
+\section{Semifinite and discrete stages}
+
+\subsection{Extending a semifinite expectation}
+
+\begin{sprop}
+In 5.4 let $T\subseteq D$ be a unital semifinite von Neumann subalgebra and $E:D\to T$ a normal conditional expectation. There is a UCP map $\Psi:N\to T$ with $\Psi|_D=E$.
+\end{sprop}
+
+\begin{proof}
+Fix a faithful normal semifinite trace $\tau$ on $T$.
+
+For a nonzero projection $f\in T$ of finite trace define
+\[
+\gamma_f(x)=\tau(fE(x)f)/\tau(f).
+\]
+By bimodularity and traciality this normal state is invariant under the subgroup
+\[
+\{u+1-f:u\in\cU(fTf)\}.
+\]
+By 5.4 it extends to an invariant normal state $\alpha_f$ on $N$.
+
+Since $\alpha_f(f)=1$ it is supported on $f$ by Cauchy--Schwarz.
+
+On $fNf$ invariance gives
+\[
+\alpha_f(yu)=\alpha_f(uy)
+\]
+by conjugating $uy$. Thus $\alpha_f$ centralizes $fTf$ and restricts there to the normalized trace $\tau_f$.
+
+Let $(\pi,K,\xi)$ be its cyclic representation on $fNf$.
+
+It is normal since coefficients between $\pi(a)\xi$ and $\pi(b)\xi$ are normal functionals and general vector coefficients are their norm limits.
+
+On this dense cyclic space right multiplication
+\[
+\pi(y)\xi\mapsto\pi(yu)\xi
+\]
+preserves norms by invariance and has inverse given by $u^*$. It therefore extends to a unitary commuting with $\pi(fNf)$.
+
+The isometry
+\[
+V:L^2(fTf,\tau_f)\to K,\qquad V\hat b=\pi(b)\xi
+\]
+intertwines standard right multiplication by $u$ with this unitary. Its range reduces all these unitaries, since the construction includes their inverses.
+
+Consequently
+\[
+\Psi_f(y)=V^*\pi(y)V
+\]
+commutes with all standard right multiplications, so belongs to left $fTf$ by 1.3.3 and 3.2.2.
+
+This gives a normal UCP map $fNf\to fTf$. For $x\in fDf$ and $b,d\in fTf$,
+\[
+\ip{\Psi_f(x)\hat b}{\hat d}=\alpha_f(d^*xb)=\gamma_f(d^*xb)=\tau_f(d^*E(x)b).
+\]
+Hence $\Psi_f(x)=E(x)$.
+
+The finite-trace projections form an upward directed set increasing to $1$. Indeed $(f\vee g)-f$ is subequivalent to $g$ by polar decomposition of $(1-f)g$, so
+\[
+\tau(f\vee g)\le\tau(f)+\tau(g).
+\]
+Any nonzero remaining projection contains a nonzero finite-trace projection by semifiniteness and spectral cutoff.
+
+Take a point-ultraweak cluster map of
+\[
+y\mapsto\Psi_f(fyf)
+\]
+with values in $T$. These CP contractions have values $f$ at $1$.
+
+By compactness as in 2.2 the limit $\Psi$ is UCP, and for $x\in D$ its value is
+\[
+\lim_fE(fxf)=\lim_ffE(x)f=E(x).
+\]
+The cluster map may be singular on $N$. Its restriction to $D$ is the specified normal expectation.
+
+Taking $T=D$ and $E=\id$ gives a fixing map for every type II stage, including II$_1$ stages before stabilization.
+\end{proof}
+
+\begin{remark}
+The right multiplications are well defined on the cyclic quotient and extend to unitaries also when $\alpha_f$ is not faithful on $fNf$. No normality of the cluster map $\Psi$ on $N$ is claimed.
+\end{remark}
+
+\subsection{Discrete decomposition}
+
+\begin{sprop}
+If $D$ has type III$_\lambda$ with $0\le\lambda<1$, there is a UCP map $N\to D$ fixing $D$.
+\end{sprop}
+
+\begin{proof}
+By 3.2.3 write
+\[
+D=T\rtimes_\alpha\Z
+\]
+with implementing unitary $u$, so that $ubu^*=\alpha(b)$.
+
+The algebra $T$ may have nontrivial centre.
+
+In the regular representation on $\ell^2(\Z,K)$, for $T$ faithfully normally represented on $K$, an element $b$ of $T$ acts at coordinate $j$ by $\alpha^{-j}(b)$ and $u$ shifts forward.
+
+The span of $bu^k$ is an ultraweakly dense $*$-algebra by generation.
+
+The zeroth diagonal compression gives a normal expectation $E:D\to T$ killing $bu^k$ for $k\ne0$, by density and normality of compression.
+
+It is faithful since all diagonal blocks of $x$ are $\alpha^{-j}(E(x))$ at their respective indices, and a positive operator with zero diagonal blocks vanishes.
+
+Choose $\Psi$ from 6.1.
+
+For $n\ge1$ put
+\[
+G_n(y)=n^{-1}\sum_{0\le i,j<n}u^i\,\Psi(u^{-i}yu^j)\,u^{-j}.
+\]
+This is CP. Indeed for the row $U=(1,u,\dots,u^{n-1})$ it is
+\[
+n^{-1}\,U\,\Psi^{(n)}(U^*yU)\,U^*,
+\]
+where $\Psi^{(n)}$ is entrywise application of $\Psi$.
+
+On $bu^k$ the argument inside $\Psi$ is
+\[
+\alpha^{-i}(b)u^{k+j-i}.
+\]
+Only $i-j=k$ contributes, and each surviving term gives $bu^k$. Thus
+\[
+G_n(bu^k)=(1-\abs k/n)_+\,bu^k,
+\]
+including unitality.
+
+Each restriction $G_n|_D$ is normal because only $E$ occurs there.
+
+Diagonal multiplication by $z^j$ for $\abs z=1$ implements the dual action
+\[
+\rho_z(bu^k)=z^kbu^k .
+\]
+The implementing unitaries are strongly continuous in $z$. Thus $z\mapsto\omega\rho_z$ is norm continuous for every normal functional $\omega$, by finite-rank approximation of trace-class lifts.
+
+Consequently averaging $\rho_z$ against
+\[
+K_n(z)=n^{-1}\Bigl\lvert\sum_{0\le j<n}z^j\Bigr\rvert^2
+\]
+with normalized Haar measure defines a normal map by integration on the predual.
+
+Its coefficients on $bu^k$ agree with those of $G_n$ by expansion of the square.
+
+Normality of the two maps and ultraweak density of the Fourier polynomials give agreement on $D$.
+
+The kernels $K_n$ have integral one and tend uniformly to zero off every neighbourhood of $1$ by the geometric sum formula.
+
+For every $x\in D$ and $\omega\in D_*$, continuity of $z\mapsto\omega(\rho_z(x))$ therefore gives
+\[
+\omega(G_n(x))\to\omega(x).
+\]
+A point-ultraweak cluster map of the $G_n$ on $N$ is UCP and fixes $D$.
+\end{proof}
+
+\section{Type III\texorpdfstring{$_1$}{1}}
+
+\subsection{A state centralizing a finite factor}
+
+\begin{slemma}
+Let $S$ be a III$_1$ factor with separable predual. Faithful normal states centralizing a unital hyperfinite II$_1$ subfactor are norm dense among faithful normal states.
+\end{slemma}
+
+\begin{proof}
+Start with $F_0=\C1$ and any faithful normal state $\varphi_0$.
+
+Inductively let $F_n$ be a unital matrix factor of size $2^n$ centralized by $\varphi_n$.
+
+Its matrix units identify
+\[
+S=F_n\vt C_n,\qquad C_n=F_n'\cap S,
+\]
+since elements of the first corner extend diagonally to $C_n$.
+
+Thus $C_n$ is isomorphic to a nonzero corner of $S$, hence to $S$ by 1.3.2.
+
+Invariance under matrix unitaries kills the off-diagonal expectations and equalizes the diagonal ones, giving
+\[
+\varphi_n=\tr_n\otimes\rho_n
+\]
+with normalized matrix trace $\tr_n$ and faithful normal $\rho_n$ on $C_n$.
+
+Split $1$ into two equivalent projections in $C_n$ and choose a unital $M_2$ there.
+
+Using the same matrix decomposition, take a faithful normal product state on $C_n$ tracial on this $M_2$.
+
+By 3.2.4 conjugate this state within $2^{-n-2}$ of $\rho_n$.
+
+Tensor the conjugated state with $\tr_n$ to obtain $\varphi_{n+1}$, and enlarge $F_n$ by the correspondingly conjugated $M_2$.
+
+The new state centralizes the resulting $F_{n+1}$, and
+\[
+\norm{\varphi_{n+1}-\varphi_n}\le2^{-n-2}
+\]
+by contractivity of the normalized matrix diagonal average.
+
+The norm limit $\varphi$ is normal and centralizes every $F_n$ and hence their join $F$ by separate ultraweak continuity.
+
+Its support $p$ commutes with $F$ by unitary invariance.
+
+On $pSp$ the restricted state is faithful and centralizes
+\[
+T=W^*(pF_n:n\ge0).
+\]
+These are increasing full matrix algebras since compression by the nonzero commuting projection $p$ is injective on each matrix factor.
+
+The restriction $\tau$ of $\varphi$ to $T$ is a faithful normal trace.
+
+For $a\in Z(T)$ the functional $\tau(a\,\cdot\,)$ on each matrix algebra is tracial, hence equals $\tau(a)\tau$ there. Normality gives equality on $T$.
+
+Taking the argument $a^*$ gives
+\[
+\tau(aa^*)=\abs{\tau(a)}^2,
+\]
+so faithfulness makes $a$ a scalar.
+
+Thus $T$ is a finite factor, infinite dimensional by the matrix sizes and hyperfinite by construction. It is II$_1$.
+
+Transport the state and $T$ back along $S\cong pSp$ by 1.3.2.
+
+Conjugates of this one faithful normal state are norm dense among the faithful normal states by 3.2.4.
+
+For the transported and conjugated $T$, normal tracial states agree by the matrix union. There are projections of every trace in $[0,1]$, by increasing dyadic approximations in the successive matrix algebras and normality of the trace.
+\end{proof}
+
+\begin{remark}
+Faithfulness of the norm limit $\varphi$ on $S$ is not automatic; this is why the proof passes to its support $p$. No assertion about the bicentralizer or about a factorial centralizer is used.
+\end{remark}
+
+\subsection{Local overlap for III\texorpdfstring{$_1$}{1}}
+
+\begin{sprop}
+Let $S$ as in 7.1 be a unital von Neumann subalgebra of an arbitrary von Neumann algebra $Y$, with normal inclusion. If \eqref{eq:12} holds for some faithful normal state, there is a UCP map $Y\to S$ fixing $S$.
+\end{sprop}
+
+\begin{proof}[Proof, first reduction]
+By 7.1 and 1.3.3 choose a faithful normal state $\theta$ centralizing a $T$ as in 7.1 such that $h=\sqrt\theta$ is within $\delta/4$ of the original cone vector $h_0$.
+
+For every unitary $u$,
+\[
+\norm{U_uh_0-h_0}\le2\norm{h-h_0}+\norm{U_uh-h}.
+\]
+Hence the new displacement ball of radius $\delta/2$ is contained in the original ball of radius $\delta$.
+
+Thus \eqref{eq:12} persists for $\theta$ with the same $\eta$ and $d$, and 5.2--5.3 supply $z,C$ for this $\theta$.
+
+Every unitary of $T$ commutes with $h$ by uniqueness of cone vectors and commutes with $z$ by \eqref{eq:13}. Therefore every element of $T$ commutes with both vectors.
+
+Both $\theta$ and $\psi=\omega_z|_S$ restrict to the same normalized trace on $T$, using 7.1.
+
+We finish the proof in 7.3--7.7.
+\end{proof}
+
+\subsection{Transport to different masses}
+
+For $t\ge0$ set $\lambda_t=\exp(-t)$ and choose $p_t\in T$ of trace $\lambda_t$.
+
+\begin{slemma}
+There exist isometries $v_{(t,n)}\in S$ onto $p_t$ with
+\begin{equation}\label{eq:15}
+\norm{hv_{(t,n)}-\sqrt{\lambda_t}\,v_{(t,n)}h}\to0 .
+\end{equation}
+\end{slemma}
+
+\begin{proof}
+Take one isometry $w$ onto $p_t$ by 1.3.2.
+
+The state
+\[
+x\mapsto\theta(wxw^*)/\lambda_t
+\]
+is faithful and normal on $S$.
+
+By 3.2.4 choose unitaries $a_n$ so that the states with $w$ replaced by $v=wa_n$ converge in norm to $\theta$.
+
+Their cone vectors are
+\[
+\lambda_t^{-1/2}v^*hv
+\]
+by 3.2.2 and $hp_t=p_th$.
+
+Indeed $v^*hv$ belongs to the natural cone, and
+\[
+\norm{xv^*hv}^2=\norm{xv^*h}^2=\theta(vx^*xv^*),
+\]
+where the first equality uses that the right support of $v^*h$ lies under $p_t$ before right multiplication by $v$.
+
+Apply 1.3.3 and multiply the resulting vector convergence on the left by $v$ to obtain \eqref{eq:15}.
+
+Applying $J$ gives the adjoint relation.
+\end{proof}
+
+Use one free ultrafilter $\uf$ on the positive integers.
+
+For bounded sequences in $L^2(Y)$ take the ultralimit of inner products, divide by the null space and complete. Constant left and right actions act boundedly on this Hilbert space with the same adjoint rules and commute.
+
+We use no normality of these actions on the new Hilbert space.
+
+Denote by $z_t$ the class of the sequence
+\[
+\lambda_t^{-1/2}v_{(t,n)}^*zv_{(t,n)}.
+\]
+Since $p_t$ commutes with $z$ and $\psi(p_t)=\lambda_t$, the same norm calculation gives $\norm{z_t}=1$.
+
+For $x\in S$ it also gives
+\begin{equation}\label{eq:16}
+\norm{xz_t}^2=\lim_\uf\psi(v_{(t,n)}x^*xv_{(t,n)}^*)/\lambda_t\le C^2\norm{xh}^2 .
+\end{equation}
+The inequality follows from \eqref{eq:14} and norm convergence of the transported $\theta$ states.
+
+The same ultrafilter and the same Hilbert space are used for every parameter $t$.
+
+\subsection{Two-parameter estimate and one mean}
+
+\begin{slemma}
+For $s,t\ge0$ and $x\in S$,
+\begin{equation}\label{eq:17}
+\norm{\sqrt{\lambda_t}\,xz_t-\sqrt{\lambda_s}\,z_sx}\le C\norm{\sqrt{\lambda_t}\,xh-\sqrt{\lambda_s}\,hx}.
+\end{equation}
+\end{slemma}
+
+\begin{proof}
+Apply \eqref{eq:13} to
+\[
+v_sxv_t^*,
+\]
+suppressing $n$.
+
+Both commutators have left support under $p_s$ and right support under $p_t$, since these projections commute with $h$ and $z$.
+
+Multiplication on the left by $v_s^*$ and on the right by $v_t$ therefore preserves their norms.
+
+For $z$ this gives the difference
+\[
+xv_t^*zv_t-v_s^*zv_sx .
+\]
+For $h$ it gives
+\[
+xv_t^*hv_t-v_s^*hv_sx .
+\]
+By \eqref{eq:15},
+\[
+v_t^*hv_t-\sqrt{\lambda_t}\,h\to0,
+\]
+and likewise for $s$.
+
+Pass to the common ultralimit to obtain \eqref{eq:17}.
+\end{proof}
+
+Taking $x=1$ and dividing by $\sqrt{\lambda_s}$ gives
+\[
+\norm{\exp((s-t)/2)z_t-z_s}\le C\abs{\exp((s-t)/2)-1}.
+\]
+Consequently
+\[
+\norm{z_t-z_s}\le(C+1)\abs{\exp((s-t)/2)-1}.
+\]
+For $\abs{s-t}\le1$ this is bounded by a constant times $\abs{s-t}$. Subdivision gives a global Lipschitz bound. This also gives continuity in $t$, although the isometries were chosen independently for different $t$.
+
+Let $m$ be one weak$^*$ cluster point on $C_b([0,\infty))$ of the averages
+\[
+f\mapsto L^{-1}\int_{[0,L]}f(t)\dd t
+\]
+as $L\to\infty$.
+
+It is a state invariant under every fixed forward translation by the endpoint estimate
+\[
+2r\norm f/L
+\]
+for shifts $r\ge0$.
+
+It vanishes on functions supported in bounded intervals. Thus backward translations with a continuous bounded filling at the beginning give the same mean by forward invariance.
+
+Define a state on $Y$ by
+\[
+\beta(y)=m_t\ip{yz_t}{z_t}.
+\]
+The coefficient functions are bounded and continuous by the Lipschitz estimate.
+
+By \eqref{eq:16},
+\[
+\beta|_S\le C^2\theta .
+\]
+This restriction is normal by preservation of increasing suprema, since $\theta$ is normal.
+
+We impose no normality on $\beta$ on $Y$.
+
+\subsection{Frequency estimates}
+
+Write $L=\log\Delta_\theta$.
+
+Suppose $x\in S$ satisfies the following spectral localization conditions for some $\abs r\le R$ and $0<\eps\le1$. The vector $xh$ has spectral support for $L$ in $[r-\eps,r+\eps]$, and $x^*h$ has spectral support in the reflected interval.
+
+\begin{slemma}
+Then for every $y\in Y$,
+\begin{equation}\label{eq:18}
+\abs{\exp(r)\beta(yx)-\beta(xy)}\le C_R\,\eps\norm y\bigl(\norm{xh}+\norm{x^*h}\bigr),
+\end{equation}
+where $C_R$ may depend also on $C$.
+\end{slemma}
+
+\begin{proof}
+Set $s=t+r$, restricting to $t,s\ge0$.
+
+Divide \eqref{eq:17} by $\sqrt{\lambda_s}$. Since $hx=\exp(L/2)xh$ by 3.2.2, spectral calculus gives
+\[
+\norm{\exp(r/2)xz_t-z_sx}\le C\norm{\exp(r/2)xh-hx}\le C'_R\,\eps\norm{xh}.
+\]
+Interchange $t,s$ and apply the same argument to $x^*$ to obtain
+\[
+\norm{\exp(-r/2)x^*z_s-z_tx^*}\le C'_R\,\eps\norm{x^*h}.
+\]
+Here we may take
+\[
+C'_R=(C/2)\exp((R+1)/2)
+\]
+by the mean-value theorem on the fixed spectral interval.
+
+Therefore $\exp(r/2)\ip{yxz_t}{z_t}$ differs from
+\[
+\ip{yz_sx}{z_t}=\ip{yz_s}{z_tx^*}
+\]
+by at most $C'_R\,\eps\norm y\norm{xh}$, using commutation of left and right actions.
+
+The latter inner product differs from
+\[
+\exp(-r/2)\ip{xyz_s}{z_s}
+\]
+by at most $C'_R\,\eps\norm y\norm{x^*h}$.
+
+Take the single translation mean of 7.4, ignoring any bounded initial interval required by $r<0$.
+
+Translation invariance identifies the mean of the coefficient at $s$ with its mean at $t$.
+
+Multiplication by $\exp(r/2)$ proves \eqref{eq:18}, for example with $C_R=\exp(R/2)C'_R$.
+\end{proof}
+
+\subsection{Summation and the modular identity}
+
+For $x\in S$ and $f$ smooth of compact support on $\R$, put
+\[
+x_f=\int k(t)\,\sigma^\theta_t(x)\dd t,
+\]
+where
+\[
+f(s)=\int k(t)\exp(\I ts)\dd t,
+\]
+using ultraweak integration.
+
+By 3.2.2 and 3.2.5,
+\[
+x_fh=f(L)xh,\qquad(x_f)^*h=f^\sharp(L)x^*h,
+\]
+where $f^\sharp(s)=\overline{f(-s)}$.
+
+\begin{slemma}
+We have
+\begin{equation}\label{eq:19}
+\beta\bigl(y\,x_{\exp(\cdot)f}\bigr)=\beta(x_fy)\qquad(y\in Y).
+\end{equation}
+\end{slemma}
+
+\begin{proof}
+Partition $f$ as $\sum_jf_j$ with $f_j=\chi_jf$ using nonnegative smooth functions $\chi_j$ summing to one on $\supp f$, each supported within $\eps$ of a centre $r_j$ in a fixed compact interval.
+
+Explicitly take translates of a smooth bump supported in $(-1,1)$ positive on $[-2/3,2/3]$, scaled to mesh $\eps$. Divide by the full sum of translates and retain only translates meeting $\supp f$.
+
+There are $O_f(1/\eps)$ retained terms, and
+\[
+\sum_j\chi_j^2\le1 .
+\]
+Each $x_{f_j}$ satisfies both spectral localization conditions of 7.5 by the two spectral formulas above.
+
+Moreover spectral calculus gives
+\[
+\sum_j\norm{x_{f_j}h}^2\le\norm{x_fh}^2,\qquad\sum_j\norm{(x_{f_j})^*h}^2\le\norm{(x_f)^*h}^2,
+\]
+using the reflected partition for the second inequality.
+
+Thus summing \eqref{eq:18} over $j$ gives an error bounded by
+\[
+C_R\,\eps\norm y\sqrt{\text{number of terms}}\cdot\bigl(\norm{x_fh}+\norm{(x_f)^*h}\bigr),
+\]
+which tends to zero as $O(\sqrt\eps)$.
+
+The weighted sum
+\[
+X_\eps=\sum_j\exp(r_j)\,x_{f_j}
+\]
+satisfies
+\[
+\norm{(X_\eps-x_{\exp(\cdot)f})h}\le C_f\,\eps\norm{x_fh}
+\]
+by the mean-value bound for $\exp$ on the fixed compact interval and the partition of unity.
+
+For every $b\in S$, Cauchy--Schwarz and the domination in 7.4 give
+\[
+\abs{\beta(yb)}\le\norm y\sqrt{\beta(b^*b)}\le C\norm y\norm{bh}.
+\]
+Hence the weighted terms converge in the required evaluation.
+
+The other sum is exactly $\beta(x_fy)$ by linearity.
+
+This proves \eqref{eq:19}. It is the modular identity on these smoothed elements, with frequency multiplier $\exp(s)$ for imaginary time $-\I$.
+\end{proof}
+
+\begin{remark}
+The products in 7.6--7.7 that involve the unbounded spectral multipliers $\exp(L/2)$ and $\exp(L)$ act on vectors of compact spectral support, so no domain problem arises. The proof of \eqref{eq:19} does not move a singular functional through an ultraweak integral: it uses only the vector estimate for $h$ and the domination of $\beta|_S$.
+\end{remark}
+
+\subsection{The restriction and the compression}
+
+For $a=x_f$ put
+\[
+a_+=x_{\exp(-\cdot/2)f},\qquad a_-=x_{\exp(\cdot/2)f}.
+\]
+Then
+\[
+ha=a_-h,\qquad ha^*=a_+^*h,
+\]
+and
+\begin{equation}\label{eq:20}
+\beta(Y_0a_-)=\beta(a_+Y_0)\qquad(Y_0\in Y).
+\end{equation}
+Indeed the first two identities follow from 3.2.2 and the reflected spectral formula of 7.6.
+
+The third follows from \eqref{eq:19} applied with multiplier $\exp(-\cdot/2)f$.
+
+The right multiplications $R_a$ by such $a$ generate $S'$.
+
+To verify this choose a smooth compactly supported $f$ with $f(0)=1$.
+
+The multipliers $f(\cdot/n)$ have kernels $nk(nt)$ of integral one and bounded $L^1$ norms.
+
+Point strong-star continuity from 1.3.4 and integrability give bounded strong-star convergence
+\[
+x_{f(\cdot/n)}\to x
+\]
+on $L^2(S)$, by splitting the integral into a small neighbourhood of zero and its complement.
+
+The corresponding right multiplications converge strongly by conjugation $J$.
+
+Now apply 1.3.3.
+
+By the domination $\beta|_S\le C^2\theta$ and the scalar domination argument of 2.3 applied after scaling, there exists a positive operator $B_0\in S'$ satisfying
+\[
+\ip{B_0ch}{dh}=\beta(d^*c)\qquad(c,d\in S).
+\]
+We first show that $B_0$ also belongs to $S$.
+
+More generally, for any $Y_0\in Y$ suppose a bounded operator $\mathsf A$ on $L^2(S)$ has coefficients
+\[
+\ip{\mathsf Ach}{dh}=\beta(d^*Y_0c).
+\]
+Then $\mathsf A$ commutes with each $R_a$ above. Indeed, using \eqref{eq:20},
+\[
+\ip{\mathsf AR_ach}{dh}=\beta(d^*Y_0ca_-)=\beta(a_+d^*Y_0c)=\ip{\mathsf Ach}{R_{a^*}dh}.
+\]
+The last equality uses
+\[
+R_{a^*}dh=dha^*=da_+^*h .
+\]
+Density of $Sh$ proves the commutation assertion.
+
+For $Y_0=1$ this applies to $B_0$, putting it in $(S')'=S$ as well as $S'$.
+
+Factoriality makes $B_0$ scalar and $\beta(1)=1$ makes that scalar one.
+
+Thus
+\[
+\beta|_S=\theta .
+\]
+In the cyclic representation $(\pi,K,\xi)$ of $\beta$ on $Y$, the prescription
+\[
+V(ch)=\pi(c)\xi
+\]
+now extends to an isometry $V:L^2(S)\to K$.
+
+For every $Y_0\in Y$ the bounded operator
+\[
+\mathsf A=V^*\pi(Y_0)V
+\]
+has exactly the preceding coefficients and hence commutes with $S'$.
+
+It therefore belongs to $S$.
+
+This gives a UCP map $Y\to S$. It fixes $S$ since
+\[
+\pi(b)V=Vb\qquad(b\in S)
+\]
+on the dense subspace $Sh$ and hence everywhere.
+
+The compression argument uses no normality of the cyclic representation on $Y$.
+
+This finishes the proof of 7.2.
+
+\subsection{Consequence for a III\texorpdfstring{$_1$}{1} stage}
+
+\begin{scor}
+For the inclusion of 7.2, absence of a UCP map $Y\to S$ fixing $S$ implies for every faithful normal state $\theta$ on $S$ the existence of a net of unitaries $u\in S$ satisfying
+\[
+\norm{u\sqrt\theta-\sqrt\theta u}\to0,\qquad\Ad u\to0\ \text{ weakly on }L^2(Y).
+\]
+\end{scor}
+
+\begin{proof}
+Otherwise 5.1 gives \eqref{eq:12} for that faithful normal state, and 7.2 gives the forbidden map.
+\end{proof}
+
+For a good III$_1$ stage $D$, take $S=D$ and $Y=N$.
+
+Its inclusion is normal, $D$ has separable predual and it is properly infinite. The conclusion of the preceding contrapositive contradicts 3.1.
+
+Thus every good III$_1$ stage has a UCP map $N\to D$ fixing $D$.
+
+\begin{remark}
+This establishes a fixing map for every good III$_1$ stage; it does not presuppose an equivalence between local overlap and the existence of a fixing map. The quantifier over faithful normal states in 7.8 is the one needed: 7.2 is applied to the state for which \eqref{eq:12} holds.
+\end{remark}
+
+\section{Gluing and conclusion}
+
+\subsection{Exhaustion and gluing}
+
+\begin{sprop}
+For a $\kappa$-pair with $\kappa<\mRad$ (as in 3.2) and any accessible continuous factor atom $r$, with $e,M,N$ as in 1.4, there is a UCP map $G:N\to M$ fixing $M$.
+\end{sprop}
+
+\begin{proof}
+Every good stage $D$ in $M$ is of exactly one of the following types by 3.2.1 and 3.2.3.
+\begin{itemize}
+\item II$_1$ or II$_\infty$.
+\item III$_\lambda$ for $0\le\lambda<1$.
+\item III$_1$.
+\end{itemize}
+Sections 6.1, 6.2 and 7.8 respectively give UCP maps $N\to D$ fixing $D$.
+
+This classification concerns the stage $D$ alone. No matching of its type with the ambient type is required.
+
+For each finite subset $X$ of $M$ choose by 1.5 a good stage $D_X$ containing $X$.
+
+Regard its fixing map
+\[
+G_X:N\to D_X
+\]
+as taking values in $M$.
+
+Direct these choices by inclusion of finite subsets of $M$.
+
+The product of the pointwise ultraweakly compact operator balls is compact. Unitality and complete positivity at each matrix level are closed conditions as in 2.2.
+
+Hence a point-ultraweak cluster map
+\[
+G:N\to M
+\]
+is UCP.
+
+For every $x\in M$ all sufficiently late $G_X$ fix $x$ exactly. Thus $G$ fixes $M$.
+
+No normality of $G$ follows or is required.
+\end{proof}
+
+\subsection{Finite matrix compressions}
+
+\begin{slemma}
+For $r$ and $G$ as in 8.1 there is a UCP map $F_r:A\to r\Bdd$ with $F_r(b)=rb$ for $b\in B$.
+\end{slemma}
+
+\begin{proof}
+The construction works for the possibly singular $G$ of 8.1 as follows.
+
+In $P=r\Bdd$ choose partial isometries $w_i$ with
+\[
+w_i^*w_i\le e
+\]
+and mutually orthogonal range projections summing to $r$, by maximality and comparison in $P$.
+
+For a finite index set $I$ put
+\[
+q_I=\sum_{i\in I}w_iw_i^* .
+\]
+Fix a state $\omega$ of $A$ and set
+\[
+F_I(a)=\sum_{i,j\in I}w_i\,G(w_i^*aw_j)\,w_j^*+\omega(a)(r-q_I).
+\]
+All entries $w_i^*aw_j$ lie in $N$ before applying $G$.
+
+Row compression, finite matrix amplification of $G$ and compression back are completely positive, and so is the complementary scalar term.
+
+Orthogonality of the ranges gives $w_i^*w_j=0$ for $i\ne j$.
+
+Since $G$ fixes the initial projections,
+\[
+F_I(1)=q_I+(r-q_I)=r .
+\]
+For $b\in B$ every entry
+\[
+w_i^*bw_j=w_i^*(rb)w_j
+\]
+belongs to $M$. Consequently
+\[
+F_I(b)=q_Ibq_I+\omega(b)(r-q_I)\to rb
+\]
+strongly as $I$ increases over finite subsets, since $q_I$ increases strongly to $r$ and $r$ commutes with $B$.
+
+A point-ultraweak cluster map
+\[
+F_r:A\to r\Bdd
+\]
+is therefore UCP and satisfies
+\[
+F_r(b)=rb\qquad(b\in B).
+\]
+This construction allows uncountable index sets and never passes an infinite sum through $G$.
+\end{proof}
+
+\subsection{Theorem}
+
+\begin{sthm}
+In ZFC, if $B\subseteq A$ is a common-unit inclusion of C$^*$-algebras, $B$ separates $P(A)$ and
+\[
+\dens B<\mRad,
+\]
+then $B=A$.
+
+Consequently
+\[
+\sw\ge\mRad .
+\]
+\end{sthm}
+
+\begin{proof}
+Put $\kappa=\max(\aleph_0,\dens B)$.
+
+By 1.1, $\kappa<\mRad$ and \MC\kappa\ holds.
+
+For every selfadjoint $a$ in the original algebra use \Mc{Lemma~2.2} to work with the reduced $\kappa$-pair
+\[
+B\subseteq C^*(B,a).
+\]
+For each accessible factor atom $r$ of $\Bdd$, \Mc{Lemma~4.4} gives $F_r$ when $r\Bdd$ is type I.
+
+For every other accessible factor atom, 8.1--8.2 give $F_r$.
+
+\Mc{Lemma~4.3} now supplies a UCP map
+\[
+F:C^*(B,a)\to\Bdd
+\]
+fixing $B$.
+
+\Mc{Lemma~2.6} applies to the reduced $\kappa$-pair under \MC\kappa.
+
+Explicitly, for any state $\alpha$ of the reduced algebra and any weak$^*$ neighbourhood $O$ of $\alpha$, \Mc{Lemma~2.5} supplies positive functionals $\chi_j$ on $B$ summing to $\alpha|_B$ whose arbitrary positive extensions have sum in $O$.
+
+Using the normal extensions of $\chi_j$ to $\Bdd$, the functionals $\chi_jF$ are such extensions. Hence
+\[
+(\alpha|_B)F=\sum_j\chi_jF\in O .
+\]
+The left side is independent of $O$, so
+\[
+\alpha=(\alpha|_B)F .
+\]
+\Mc{Lemma~2.6} concludes equality by Jordan decomposition and Hahn--Banach.
+
+Thus $C^*(B,a)=B$ for every selfadjoint $a$ of the original algebra. \Mc{Lemma~2.2} gives $B=A$.
+
+The cardinal inequality follows by the definition of $\sw$ in 1.1.
+\end{proof}
+
+\begin{remark}
+In the last step of \Mc{Lemma~2.6}, a selfadjoint functional on the reduced algebra that vanishes on $B$ has positive and negative parts with equal restrictions to $B$ and equal masses; normalized, they are states that agree on $B$, hence equal, so the functional vanishes. Real and imaginary parts treat an arbitrary annihilator, and the Hahn--Banach theorem gives equality of the algebras.
+\end{remark}
+
+\subsection{Dependencies and cardinal accounting}
+
+The direct published inputs of Sections~1--8 are listed in 1.3.1--1.3.5 and 3.2.1--3.2.5. The cited results of~\cite{M} additionally use their stated internal dependencies and standard functional-analytic results, including both directions of Takesaki's expectation theorem. The complete inventory is as follows.
+
+\paragraph{Results of~\cite{M}.} \Mc{Lemmas~2.2 (red), 2.3 (pure), 2.4 (max), 2.5 (return), 2.6 (fix), 3.3 (excl), 4.3 (local) and~4.4 (typeI)} and \Mc{Proposition~4.9 (good)}. They are used with their proved auxiliary lemmas, including \Mc{Lemmas~4.5 (closing) and~4.6 (corner)}, and with \Mc{Input~4.1}. The step that the write-up cites as Lemma onecorner is proved in 8.2. Nothing else from~\cite{M} is used in the proof (the introduction cites further results of~\cite{M} for comparison): in particular not \Mc{Theorems~B, B$'$ and~C}, \Mc{Inputs~5.1 and~5.2}, \Mc{Sections~5--8}, or the appendices of~\cite{M}.
+
+\paragraph{Inputs used inside the proofs of these results.}
+\begin{enumerate}[label=(\alph*)]
+\item Both directions of Takesaki's conditional expectation theorem for a faithful normal state, \cite{takexp}, \cite[Chapter~IX]{takII}, in the form \Mc{Input~4.1}. In particular, if a unital von Neumann subalgebra is globally invariant under the modular group of a faithful normal state, there exists a faithful normal conditional expectation onto it preserving that state (\Mc{Input~4.1(a)}, used in \Mc{Lemma~4.5} and hence in \Mc{Proposition~4.9}); conversely a state-preserving faithful normal expectation gives modular invariance and the restricted standard form (\Mc{Input~4.1(b)}; 1.3.4, used in 2.4). This theorem requires no separability.
+\item The Krein--Milman theorem (\Mc{Lemmas~2.2 and~2.3(b)}).
+\item The multiplicative-domain theorem for UCP maps (Choi; \cite[Section~1.5]{bo}), in Step~2 of \Mc{Lemma~4.3}.
+\item The universal properties of the maximal tensor product and of the full group C$^*$-algebra $C^*(\Fi)$ \cite{bo}, in \Mc{Lemma~4.3} and in the definition of accessibility.
+\item The lattice approximation theorem, for the uniform density of differences of continuous convex functions (remark in 1.6), together with the Riesz representation theorem and a positive Hahn--Banach extension for the splitting of measures, in \Mc{Lemma~2.4}.
+\item The Jordan decomposition of selfadjoint bounded functionals and the Hahn--Banach theorem, in \Mc{Lemma~2.6} and in 8.3.
+\item The elementary structure and comparison results for von Neumann algebras: a type I factor is isomorphic to some $\BB(K)$ (\Mc{Lemma~4.4} and step~(iv) of \Mc{Proposition~4.9}); comparison of projections in factors (\Mc{Lemma~4.6}, 4.2, 8.2); supports of normal functionals; and the representation of a normal state of a concrete von Neumann algebra by a countable sum of vector functionals, with the positive realization of the remark in 1.5 (step~(ii) of \Mc{Proposition~4.9}).
+\item Ordinary choice in ZFC: Zorn's lemma (maximal measures in \Mc{Lemma~2.4}, maximal invariant extensions in 5.4, maximal families of partial isometries in 4.2, 8.2 and \Mc{Lemma~4.6}), the minimal compact subsemigroup in 2.6, the free ultrafilter in 7.3, and cluster points of nets in compact spaces throughout. These require no additional set-theoretic hypothesis.
+\end{enumerate}
+
+\paragraph{Dependency order.}
+\begin{enumerate}[label=(\roman*)]
+\item \Mc{Lemma~2.2} gives the reduced pair and density bound in 1.1. \Mc{Lemma~2.3} supplies irreducibility under restriction, also used in stabilization.
+\item \Mc{Lemmas~2.3 and~2.4} give \Mc{Lemma~3.3} for 1.6 and \Mc{Lemma~2.5} for the final application of \Mc{Lemma~2.6}.
+\item \Mc{Lemmas~4.3 and~4.4} and the finite matrix compressions of 8.2 reduce the fixing problem as in 1.4. \Mc{Proposition~4.9}, with \Mc{Lemmas~4.5 and~4.6} and \Mc{Input~4.1(a)}, gives cofinality of good stages in 1.5.
+\item Sections 2.2--2.14 prove the exclusion lemma 2.1 and hence 3.1. The proof uses the full compact space of extensions, the modular column estimates, common returns, the random unitary construction, the integrated record estimate, the single Radon law and 1.6.
+\item Sections 4.1--4.2 preserve the genuine corner hypotheses under stabilization. Sections 5.1--5.4 use exclusion in these stabilized corners to obtain invariant normal extensions, including for nonfaithful functionals on finite stages.
+\item Section 6.1 constructs the semifinite expectation extensions. Section 6.2 uses them with discrete decomposition and Fej\'er averaging.
+\item Sections 7.1--7.7 prove the independent III$_1$ implication from local overlap to a fixing map, using approximate transitivity, projection and domination, transport to different masses, one translation mean, the modular identity and GNS compression. Section 7.8 combines its contrapositive with 3.1 for the original genuine corner.
+\item Sections 8.1--8.3 exhaust the stage types and finish by compactness, the finite matrix compressions of 8.2, \Mc{Lemma~4.3} and \Mc{Lemma~2.6}.
+\end{enumerate}
+
+\paragraph{Cardinal accounting.} There are exactly two uses of the strict cardinal hypothesis through \MC\kappa, including their repetitions for stabilized pairs.
+
+First, in \Mc{Lemma~2.4}, on each compact set of positive measure the normalized restriction escapes the at most $\kappa$ compact null witnesses for nonpurity. This supplies the maximal-measure conclusion used in the purity contradiction through \Mc{Lemma~3.3} and in finite return through \Mc{Lemma~2.5}.
+
+Second, in 2.13, the extension space has weight at most $\kappa$, and the single Radon law assigns mass zero to each of the at most $\kappa$ closed bad sets for centered defects at positive rational thresholds. \MC\kappa\ supplies one point outside their union.
+
+Sections 1.1 and 4.1 ensure the required density bounds throughout. The stabilization keeps the same infinite cardinal $\kappa$, and none of the cardinal computations requires $\kappa$ to be regular.
+
+All other simultaneous choices use finite tests, ordinary compactness, countable constructions inside separable-predual stages, or ordinary choice in ZFC as in (h) above: Zorn's lemma, maximal families, the minimal compact subsemigroup and the common free ultrafilter. None of them requires an additional set-theoretic hypothesis. In particular the weak convergence tests on the full larger standard spaces are directed by finite lists.
+
+No normality of a cluster fixing map, $\sigma$-finiteness of $N$, equality $N=M$, special set-theoretic axiom, or partition theorem for factors is required. The proof uses neither Martin's axiom, nor CH, nor the cardinal $\pp$, nor a generic point for a family of dense open sets, nor Marrakchi's theorem \Mc{Input~5.1}, nor Popa's partition results \Mc{Input~5.2}, nor a bicentralizer hypothesis, nor a classification theorem for type III factors with nonseparable predual. It does not invoke the conditional \Mc{Theorem~B} or the retraction theorem \Mc{Theorem~8.3}; it establishes the required stage retractions independently.
+
+\section*{Lean development}
+\addcontentsline{toc}{section}{Lean development}
+A Lean~4 development (Lean~4.37.0, Mathlib b19a33db; 2594 lines, 59 theorems, without \texttt{sorry} and without axiom declarations) proves a conditional form of Theorem~8.3. Its final theorem depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It derives $B=A$ from sixteen explicitly stated hypotheses, for every closed unital $*$-subalgebra $B$ of a unital C$^*$-algebra $A$ that separates the pure states and has density below $\mRad$. The hypotheses fall into four groups: five taken from~\cite{M}, namely \Mc{Lemma~2.2}, \Mc{Lemmas~2.5--2.6}, \Mc{Lemma~3.3}, \Mc{Lemma~4.3}, and \Mc{Proposition~4.9} together with the cluster step of 8.1; three standard facts, namely the universal representation, the compactness of the space of extensions in 2.2, and the weight bound for the state space $S(A)$ together with the identification, by dilation, the Radon--Nikodym theorem and~\eqref{eq:2}, of completely positive minorants with scalar ones as in 2.3; three steps of this text, namely the polar completion in 2.9, the stabilization of 4.1--4.2 and the compressions of 8.2; and five statements that carry the new analysis, namely 2.4--2.5, 2.7--2.13 (a single Radon law under which every defect event is null), Section~5, Section~6 together with the type classification of 8.1, and Section~7. Every hypothesis except the universal representation and the compressions of 8.2, whose proofs do not use separation, is assumed only for separating inclusions with $\dens B\le\kappa$ for an infinite cardinal $\kappa$, and every one except these two and \Mc{Lemma~2.2} only for $\kappa<\mRad$.
+
+Lean checks how these combine: the reductions of 1.1 and 1.4, the assembly of 2.1 and of 8.3, the split by stage type in 8.1 and the use of 2.1 at stabilized pairs. It proves outright: the closing estimate of 2.5; the four composition rules of 2.6, the nonemptiness and continuity of the column and unitary actions given the output of 2.4--2.5, and the common-return argument built on them; estimate~\eqref{eq:6} of 2.9; the compactness of $S(A)$ and the closedness of the sets of states that have a positive minorant with centred defect at least a given threshold; the push-forward and covering steps of 2.13, which Lean carries out on $S(A)$ instead of the space of extensions; the non-purity of $\chi$ in 2.14; the support projection of 1.4; and the type~I case, derived from the compressions of 8.2, so that the development does not use \Mc{Lemma~4.4}.
+
+Lean does not verify any hypothesis. The hypotheses for 2.4--2.5 and for 2.7--2.13 are implied by Lemma~2.1 itself. If 2.1 holds, their premises are never met: the first assumes an escaping net, and the second assumes a point with both kinds of returns, which yields an escaping net at a stage that satisfies the hypotheses of 2.1. The derivation of 2.1 in Lean therefore checks how 2.1 is assembled; it is not evidence that 2.1 holds. AI auditors checked by reading, not in Lean, that the operator-algebraic encodings match the notions of the text. These encodings are the bidual as a bicommutant in an amply multiple representation, the representation of the corner, its commutant and the countable group of 2.4, accessibility, genuine and good stages, escape, stabilized transfer, invariant extensions, and type III$_1$ as approximate transitivity, which identifies the III$_1$ stages through the theorem of Connes and St{\o}rmer~\cite{cs} and its converse (Connes, Haagerup and St{\o}rmer). The development shows that the argument is correctly assembled from these parts. It is not a formal verification of Theorem~8.3. The code is available at \url{https://github.com/firatmihci/stone-weierstrass-radon-bound}.
+
+\section*{Status of this text}
+\addcontentsline{toc}{section}{Status of this text}
+
+\paragraph{What is not claimed.}
+\begin{itemize}
+\item We do not claim an answer to Kaplansky's question for $\dens B\ge\mRad$, and we do not determine $\sw$ in ZFC. The theorem is the lower bound $\sw\ge\mRad$ for the boundary question.
+\item A negative answer to the general question is claimed in Kennedy's unrefereed preprint~\cite{kennedy}. The separable case is claimed, in a more general form, in Zhang's preprint~\cite{zhang}.
+\item To our knowledge Theorem~8.3 has not appeared before in this generality (separable case: Zhang~\cite{zhang}; special cases: \cite{M}). Under CH, where $\mRad=\aleph_1$, Theorem~8.3 is the separable case. The literature search was made on 25 December 2026 by an AI system (Claude) with web search. It covered arXiv titles and abstracts, Hexagon (some result pages were truncated), the web, problem lists and GitHub. It did not cover MathSciNet, zbMATH, Google Scholar, citation indices, the full texts of arXiv papers or MathOverflow directly, nor works posted after 25 December 2026.
+\item Nothing in this text is claimed to be formally verified. The Lean development described in the section \emph{Lean development} derives Theorem~8.3 from sixteen stated hypotheses, among them the five that carry the new analysis, and verifies none of them. The steps that Lean proves outright are proved for encodings whose match with the text was checked only by reading.
+\item No human expert has checked any part of this text.
+\end{itemize}
+
+\paragraph{Checks.} The argument of Sections~1--8 was written up by GPT-6.3 Astra in two parts. Two further GPT-6.3 Astra referee sessions, which had not seen the write-up, checked the two parts together; both found no mathematical gap. An earlier review round, before this write-up, had found a gap in one of the facts supplied to the model; it was repaired, and a further session confirmed the repair (this is the repair mentioned in the status box). They asked for the completion of the dependency inventory in 8.4, for the positive realization in the remark of 1.5, for the order of the tolerances in 2.9 (remark after 2.9), and for smaller clarifications, which appear here as remarks. One of them named 2.8--2.13 (the single law) and 7.3--7.7 (the type III$_1$ transport) as the decisive arguments, and the other called the single law in 2.11 a critical point; these parts deserve attention first. Neither session compared theorem numbers or bibliographic data with the published editions. An AI referee session is not an independent verification. In preparing this manuscript Claude recomputed a number of the displayed identities, among them the strip integral in 2.5, the fourth-moment bound in 2.9, the comparison inequality in 5.2 and the half-shift identities in 7.7, and found no discrepancy; this is not a complete check.
+
+\paragraph{References.} The data of the journal articles taken from~\cite{M} were compared with Crossref there (\Mc{Section~14}); the data of the books and preprints taken from~\cite{M} were not. The data of the other entries (\cite{ahlfors,gruenhage,kelley,ps,rs,rudinFA,rudinRCA,stinespring}) have not been compared with the sources.
+
+\begin{thebibliography}{Ma2}\raggedright
+\bibitem[Ah]{ahlfors} L.~V. Ahlfors. \emph{Complex Analysis}. Third edition, McGraw-Hill, New York, 1979.
+\bibitem[Ar]{arveson} W.~B. Arveson. Subalgebras of C$^*$-algebras. \emph{Acta Math.} \textbf{123} (1969), 141--224. \href{https://doi.org/10.1007/BF02392388}{doi:10.1007/BF02392388}.
+\bibitem[BO]{bo} N.~P. Brown and N.~Ozawa. \emph{C$^*$-Algebras and Finite-Dimensional Approximations}. Graduate Studies in Mathematics 88, Amer. Math. Soc., 2008. \href{https://doi.org/10.1090/gsm/088}{doi:10.1090/gsm/088}.
+\bibitem[Co]{connes} A.~Connes. Une classification des facteurs de type III. \emph{Ann. Sci. \'Ecole Norm. Sup. (4)} \textbf{6} (1973), no.~2, 133--252. \href{https://doi.org/10.24033/asens.1247}{doi:10.24033/asens.1247}.
+\bibitem[CS]{cs} A.~Connes and E.~St{\o}rmer. Homogeneity of the state space of factors of type III$_1$. \emph{J. Funct. Anal.} \textbf{28} (1978), no.~2, 187--196. \href{https://doi.org/10.1016/0022-1236(78)90085-X}{doi:10.1016/0022-1236(78)90085-X}.
+\bibitem[Gr]{gruenhage} G.~Gruenhage. Partitions of compact Hausdorff spaces. \emph{Fund. Math.} \textbf{142} (1993), 89--100.
+\bibitem[Ha]{haag75} U.~Haagerup. The standard form of von Neumann algebras. \emph{Math. Scand.} \textbf{37} (1975), 271--283. \href{https://doi.org/10.7146/math.scand.a-11606}{doi:10.7146/math.scand.a-11606}.
+\bibitem[Hi]{hiai} F.~Hiai. \emph{Lectures on Selected Topics in von Neumann Algebras}. EMS Series of Lectures in Mathematics, EMS Press, 2021. \href{https://doi.org/10.4171/ELM/32}{doi:10.4171/ELM/32}. Item numbers are quoted from \href{https://arxiv.org/abs/2004.02383v1}{arXiv:2004.02383v1}.
+\bibitem[HM]{hm} C.~Houdayer and A.~Marrakchi. The classification of flows on II$_1$ factors and Connes' bicentralizer problem. Preprint, 2026 (unrefereed). \href{https://arxiv.org/abs/2609.11462}{arXiv:2609.11462}.
+\bibitem[Ka]{kap} I.~Kaplansky. The structure of certain operator algebras. \emph{Trans. Amer. Math. Soc.} \textbf{70} (1951), no.~2, 219--255. \href{https://doi.org/10.1090/S0002-9947-1951-0042066-0}{doi:10.1090/S0002-9947-1951-0042066-0}.
+\bibitem[Ke]{kennedy} M.~Kennedy. The Stone--Weierstrass problem for non-separable C$^*$-algebras. Preprint, hexagon:2612.06411v1, 23 December 2026 (unrefereed). \url{https://hexagonmath.org/abs/2612.06411}.
+\bibitem[Kel]{kelley} J.~L. Kelley. \emph{General Topology}. Van Nostrand, 1955; reprinted as Graduate Texts in Mathematics 27, Springer, 1975.
+\bibitem[M]{M} F.~M{\i}hc{\i}. The noncommutative Stone--Weierstrass question and the density of the subalgebra. Preprint, version posted on 25 December 2026 (unrefereed). SSRN abstract 7862819, \url{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7862819}; GitHub repository firatmihci/stone-weierstrass-density, \url{https://github.com/firatmihci/stone-weierstrass-density}. Statement numbers refer to this posted version.
+\bibitem[Ma1]{ma25} A.~Marrakchi. Kadison's problem for type III subfactors and the bicentralizer conjecture. \emph{Invent. Math.} \textbf{239} (2025), no.~1, 79--163. \href{https://doi.org/10.1007/s00222-024-01299-5}{doi:10.1007/s00222-024-01299-5}.
+\bibitem[Ma2]{ma26} A.~Marrakchi. Kadison's problem and ergodicity of the bicentralizer flow. Preprint, version 2, 11 August 2026 (unrefereed). \href{https://arxiv.org/abs/2606.23636v2}{arXiv:2606.23636v2}.
+\bibitem[Po]{popa21} S.~Popa. On ergodic embeddings of factors. \emph{Comm. Math. Phys.} \textbf{384} (2021), no.~2, 971--996. \href{https://doi.org/10.1007/s00220-020-03865-3}{doi:10.1007/s00220-020-03865-3}.
+\bibitem[PS]{ps} R.~T. Powers and E.~St{\o}rmer. Free states of the canonical anticommutation relations. \emph{Comm. Math. Phys.} \textbf{16} (1970), 1--33.
+\bibitem[RS]{rs} M.~Reed and B.~Simon. \emph{Methods of Modern Mathematical Physics I: Functional Analysis}. Revised and enlarged edition, Academic Press, 1980.
+\bibitem[Ru1]{rudinFA} W.~Rudin. \emph{Functional Analysis}. Second edition, McGraw-Hill, New York, 1991.
+\bibitem[Ru2]{rudinRCA} W.~Rudin. \emph{Real and Complex Analysis}. Third edition, McGraw-Hill, New York, 1987.
+\bibitem[St]{stinespring} W.~F. Stinespring. Positive functions on C$^*$-algebras. \emph{Proc. Amer. Math. Soc.} \textbf{6} (1955), 211--216.
+\bibitem[Ta1]{takI} M.~Takesaki. \emph{Theory of Operator Algebras I}. Springer, New York, 1979. \href{https://doi.org/10.1007/978-1-4612-6188-9}{doi:10.1007/978-1-4612-6188-9}.
+\bibitem[Ta2]{takII} M.~Takesaki. \emph{Theory of Operator Algebras II}. Encyclopaedia of Mathematical Sciences 125, Springer, Berlin, 2003. \href{https://doi.org/10.1007/978-3-662-10451-4}{doi:10.1007/978-3-662-10451-4}.
+\bibitem[Ta3]{takexp} M.~Takesaki. Conditional expectations in von Neumann algebras. \emph{J. Funct. Anal.} \textbf{9} (1972), no.~3, 306--321. \href{https://doi.org/10.1016/0022-1236(72)90004-3}{doi:10.1016/0022-1236(72)90004-3}.
+\bibitem[Zh]{zhang} T.~Zhang. On the Stone--Weierstrass problem. Preprint, hexagon:2611.01252v1, 28 November 2026 (unrefereed). \url{https://hexagonmath.org/2611.01252v1}.
+\end{thebibliography}
+
+\end{document}
